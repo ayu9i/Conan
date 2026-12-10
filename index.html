@@ -10,13 +10,15 @@
   <style>
     :root {
       --bg-dark: #090a0f;
-      --card-bg: rgba(18, 21, 31, 0.8);
+      --sidebar-bg: rgba(13, 16, 24, 0.94);
+      --card-bg: rgba(18, 21, 31, 0.82);
       --gold-1: #fff0b3;
       --gold-2: #d4af37;
       --gold-3: #8c6719;
       --text-main: #f5f5f7;
       --text-muted: #9da3b4;
       --border-gold: rgba(212, 175, 55, 0.32);
+      --sidebar-w: 270px;
     }
 
     * {
@@ -33,85 +35,121 @@
         radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.14), transparent 40%),
         radial-gradient(circle at 82% 85%, rgba(120, 82, 255, 0.12), transparent 45%),
         var(--bg-dark);
+      overflow-x: hidden;
+    }
+
+    /* Layout Shell */
+    .shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar (Collapsible on Desktop & Slide Drawer on Mobile) */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border-gold);
+      backdrop-filter: blur(18px);
       display: flex;
       flex-direction: column;
+      padding: 18px 14px;
+      gap: 14px;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  padding 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease;
+      overflow: hidden;
+      z-index: 60;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      white-space: nowrap;
+    }
+
+    .sidebar-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold-1);
+      letter-spacing: 0.4px;
+    }
+
+    .sidebar-close-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold-1);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      gap: 18px;
+      transition: background 0.2s;
     }
 
-    .topbar {
-      width: 100%;
-      max-width: 1120px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-title {
-      font-family: 'Cinzel', 'Noto Sans Thai', serif;
-      font-size: clamp(1.45rem, 3vw, 2.15rem);
-      letter-spacing: 2px;
-      text-align: center;
-      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-transform: uppercase;
+    .sidebar-close-btn:hover {
+      background: rgba(212, 175, 55, 0.18);
     }
 
     .wheel-tabs {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(8, minmax(110px, 1fr));
+      display: flex;
+      flex-direction: column;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    @media (max-width: 960px) {
-      .wheel-tabs {
-        grid-template-columns: repeat(4, minmax(120px, 1fr));
-      }
-    }
-
-    @media (max-width: 520px) {
-      .wheel-tabs {
-        grid-template-columns: repeat(2, minmax(130px, 1fr));
-      }
+      overflow-y: auto;
+      padding-right: 2px;
+      flex: 1;
     }
 
     .tab-btn {
-      padding: 10px 10px;
+      width: 100%;
+      padding: 11px 14px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(18, 21, 31, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 2px;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .tab-btn .tab-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       overflow: hidden;
     }
 
     .tab-btn .tab-num {
-      font-size: 0.7rem;
-      letter-spacing: 1px;
-      opacity: 0.75;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-2);
+      flex-shrink: 0;
     }
 
     .tab-btn .tab-label {
-      width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      text-align: center;
     }
 
     .tab-btn:hover:not(:disabled) {
@@ -124,12 +162,12 @@
       color: #161105;
       background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
       border-color: var(--gold-1);
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.28);
     }
 
     .tab-btn.active .tab-num {
-      color: #3d2d08;
-      opacity: 1;
+      background: rgba(22, 17, 5, 0.16);
+      color: #161105;
     }
 
     .tab-btn:disabled {
@@ -137,19 +175,191 @@
       cursor: not-allowed;
     }
 
+    .sidebar-footer {
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* Desktop collapsed state */
+    @media (min-width: 861px) {
+      body.sidebar-closed .sidebar {
+        width: 0;
+        padding-left: 0;
+        padding-right: 0;
+        border-right-color: transparent;
+      }
+    }
+
+    /* Mobile Drawer Mode */
+    .sidebar-backdrop {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(82vw, 300px);
+        transform: translateX(-100%);
+        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.75);
+      }
+
+      body.mobile-drawer-open .sidebar {
+        transform: translateX(0);
+      }
+
+      .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(4, 5, 9, 0.68);
+        backdrop-filter: blur(4px);
+        z-index: 50;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+      }
+
+      body.mobile-drawer-open .sidebar-backdrop {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+
+    /* Main Content Area */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      gap: 18px;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .menu-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      background: rgba(18, 21, 31, 0.85);
+      color: var(--gold-1);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .menu-toggle-btn:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--gold-1);
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', 'Noto Sans Thai', serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.95rem);
+      letter-spacing: 1.8px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .creator-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(18, 21, 31, 0.85));
+      color: var(--gold-1);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .creator-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold-1);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Mobile Topbar Compact Adjustment */
+    @media (max-width: 640px) {
+      .workspace {
+        padding: 14px 14px 24px;
+        gap: 14px;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .brand-title {
+        order: 3;
+        width: 100%;
+        font-size: 1.28rem;
+        margin-top: 2px;
+      }
+
+      .menu-toggle-btn,
+      .creator-btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* App Grid: Desktop Side-by-Side vs Mobile Stacked */
     .app {
       width: 100%;
       max-width: 1120px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 28px;
-      align-items: center;
+      align-items: start;
     }
 
-    @media (max-width: 860px) {
+    .app.panel-is-collapsed {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+
+    .app.panel-is-collapsed .panel {
+      max-width: 440px;
+    }
+
+    @media (max-width: 980px) {
       .app {
         grid-template-columns: 1fr;
         justify-items: center;
+        gap: 20px;
       }
     }
 
@@ -157,7 +367,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
+      width: 100%;
     }
 
     .scene-badge {
@@ -168,10 +379,11 @@
       color: var(--gold-1);
       font-size: 0.9rem;
       font-weight: 600;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       cursor: pointer;
       user-select: none;
-      transition: background 0.2s, transform 0.15s;
+      transition: background 0.2s;
+      text-align: center;
     }
 
     .scene-badge:hover {
@@ -180,7 +392,7 @@
 
     .wheel-frame {
       position: relative;
-      width: min(410px, 84vw);
+      width: min(410px, 86vw);
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       padding: 12px;
@@ -189,6 +401,13 @@
         0 0 40px rgba(212, 175, 55, 0.22),
         0 20px 50px rgba(0, 0, 0, 0.75),
         inset 0 0 18px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (max-width: 640px) {
+      .wheel-frame {
+        width: min(335px, 88vw);
+        padding: 9px;
+      }
     }
 
     .wheel-inner {
@@ -235,21 +454,29 @@
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 15;
-      width: 84px;
-      height: 84px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
       border: 3px solid var(--gold-1);
       background: radial-gradient(circle at 30% 30%, #2b2412, #0d0f16 80%);
       color: var(--gold-1);
       font-family: 'Noto Sans Thai', sans-serif;
       font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 1px;
+      font-size: 0.98rem;
+      letter-spacing: 0.5px;
       cursor: pointer;
       box-shadow:
         0 0 24px rgba(212, 175, 55, 0.45),
         inset 0 2px 6px rgba(255, 240, 179, 0.35);
       transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    @media (max-width: 640px) {
+      .spin-btn {
+        width: 72px;
+        height: 72px;
+        font-size: 0.9rem;
+      }
     }
 
     .spin-btn:hover:not(:disabled) {
@@ -267,10 +494,10 @@
     }
 
     .winner-banner {
-      min-height: 56px;
+      min-height: 52px;
       width: 100%;
       max-width: 410px;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 16px;
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(255, 255, 255, 0.03));
       border: 1px solid var(--border-gold);
@@ -279,7 +506,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--gold-1);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
@@ -287,20 +514,43 @@
 
     .panel {
       width: 100%;
+      max-width: 520px;
       background: var(--card-bg);
       border: 1px solid var(--border-gold);
       border-radius: 22px;
-      padding: 22px;
+      padding: 20px;
       backdrop-filter: blur(16px);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      transition: max-width 0.25s ease, padding 0.25s ease;
+    }
+
+    @media (max-width: 640px) {
+      .panel {
+        padding: 16px;
+        border-radius: 18px;
+      }
     }
 
     .panel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .panel-body {
+      margin-top: 12px;
+    }
+
+    .panel.collapsed .panel-body {
+      display: none;
+    }
+
+    .panel-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -312,25 +562,28 @@
     }
 
     .panel-title {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--gold-1);
     }
 
-    .rename-btn {
+    .rename-btn,
+    .collapse-panel-btn {
       background: rgba(212, 175, 55, 0.12);
       border: 1px solid rgba(212, 175, 55, 0.35);
       color: var(--gold-1);
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 8px;
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.2s, transform 0.15s;
     }
 
-    .rename-btn:hover:not(:disabled) {
+    .rename-btn:hover:not(:disabled),
+    .collapse-panel-btn:hover {
       background: rgba(212, 175, 55, 0.22);
       transform: translateY(-1px);
     }
@@ -352,6 +605,7 @@
 
     .rename-box input {
       flex: 1;
+      min-width: 0;
       padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid rgba(212, 175, 55, 0.45);
@@ -389,9 +643,10 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(212, 175, 55, 0.25);
       color: var(--text-main);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-family: inherit;
+      font-size: 0.8rem;
       cursor: pointer;
       transition: background 0.2s;
       white-space: nowrap;
@@ -409,6 +664,7 @@
 
     .add-row input {
       flex: 1;
+      min-width: 0;
       padding: 11px 14px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -433,6 +689,12 @@
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
       transition: transform 0.15s, filter 0.2s;
     }
 
@@ -606,6 +868,7 @@
       display: flex;
       gap: 12px;
       justify-content: center;
+      flex-wrap: wrap;
     }
 
     .btn-ghost {
@@ -625,59 +888,152 @@
       background: rgba(255, 255, 255, 0.1);
       border-color: rgba(255, 255, 255, 0.28);
     }
+
+    /* Creator Profile Card */
+    .creator-avatar {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), #4a3509);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.35);
+    }
+
+    .creator-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #10131d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-1);
+    }
+
+    .creator-handle {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-1);
+      margin-bottom: 6px;
+    }
+
+    .creator-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .site-footer {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .site-footer a {
+      color: var(--gold-1);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <h1 class="brand-title">Royal 8 Wheels Atelier</h1>
-    <nav id="wheelTabs" class="wheel-tabs" aria-label="เลือกวงล้อทั้ง 8 หน้า"></nav>
-  </header>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
-  <main class="app">
-    <div class="wheel-stage">
-      <div id="sceneBadge" class="scene-badge" title="ดับเบิลคลิกเพื่อเปลี่ยนชื่อหมวด">วงล้อที่ 1 • มื้ออาหาร</div>
-
-      <div class="wheel-frame">
-        <div class="pointer" aria-hidden="true"></div>
-        <div class="wheel-inner">
-          <canvas id="wheelCanvas" width="800" height="800"></canvas>
-          <button id="spinBtn" class="spin-btn" type="button">หมุนเลย</button>
-        </div>
+  <div class="shell">
+    <!-- Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="เมนูเลือกวงล้อทั้ง 8 หน้า">
+      <div class="sidebar-header">
+        <span class="sidebar-title">🎡 เลือกหมวดวงล้อ</span>
+        <button id="closeSidebarBtn" class="sidebar-close-btn" type="button" title="ซ่อนแถบเมนู">✕</button>
       </div>
-
-      <div id="winnerBanner" class="winner-banner">
-        กดปุ่ม "หมุนเลย" เพื่อลุ้นผลลัพธ์ ✨
-      </div>
-    </div>
-
-    <aside class="panel">
-      <div class="panel-header">
-        <div class="panel-title-group">
-          <span id="panelTitle" class="panel-title">รายการของวงล้อที่ 1</span>
-          <button id="renameBtn" class="rename-btn" type="button">✏️ เปลี่ยนชื่อหมวด</button>
-        </div>
-        <button id="soundToggle" class="sound-toggle" type="button">🔊 เสียง: เปิด</button>
-      </div>
-
-      <form id="renameBox" class="rename-box">
-        <input id="renameInput" type="text" placeholder="ตั้งชื่อหมวดใหม่..." maxlength="28" autocomplete="off" />
-        <button class="btn-small-gold" type="submit">บันทึก</button>
-        <button id="cancelRenameBtn" class="btn-small-cancel" type="button">ยกเลิก</button>
-      </form>
-
-      <form id="addForm" class="add-row">
-        <input id="itemInput" type="text" placeholder="พิมพ์ตัวเลือกใหม่..." maxlength="40" autocomplete="off" />
-        <button class="btn-gold" type="submit">เพิ่ม</button>
-      </form>
-
-      <ul id="itemsList" class="items-list"></ul>
-
-      <div class="panel-footer">
-        <span id="countLabel">0 รายการ</span>
-        <button id="resetBtn" class="reset-btn" type="button">คืนค่าเริ่มต้น</button>
-      </div>
+      <nav id="wheelTabs" class="wheel-tabs"></nav>
+      <div class="sidebar-footer">กดปุ่ม ☰ ด้านบนเพื่อเปิด/ปิดเมนู</div>
     </aside>
-  </main>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <button id="toggleSidebarBtn" class="menu-toggle-btn" type="button" aria-expanded="true">
+          <span>☰</span>
+          <span id="menuToggleLabel">ซ่อนเมนูวงล้อ</span>
+        </button>
+
+        <h1 class="brand-title">Royal 8 Wheels Atelier</h1>
+
+        <button id="openCreatorBtn" class="creator-btn" type="button">
+          <span>✦</span>
+          <span>ผู้จัดทำโดย • @ayu_9i</span>
+        </button>
+      </header>
+
+      <main id="appGrid" class="app">
+        <div class="wheel-stage">
+          <div id="sceneBadge" class="scene-badge" title="ดับเบิลคลิกเพื่อเปลี่ยนชื่อหมวด">วงล้อที่ 1 • มื้ออาหาร</div>
+
+          <div class="wheel-frame">
+            <div class="pointer" aria-hidden="true"></div>
+            <div class="wheel-inner">
+              <canvas id="wheelCanvas" width="800" height="800"></canvas>
+              <button id="spinBtn" class="spin-btn" type="button">หมุนเลย</button>
+            </div>
+          </div>
+
+          <div id="winnerBanner" class="winner-banner">
+            กดปุ่ม "หมุนเลย" เพื่อลุ้นผลลัพธ์ ✨
+          </div>
+        </div>
+
+        <section id="itemsPanel" class="panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span id="panelTitle" class="panel-title">รายการของวงล้อที่ 1</span>
+            </div>
+            <div class="panel-header-right">
+              <button id="soundToggle" class="sound-toggle" type="button">🔊 เสียง: เปิด</button>
+              <button id="collapsePanelBtn" class="collapse-panel-btn" type="button" aria-expanded="true">▲ ซ่อนรายการ</button>
+            </div>
+          </div>
+
+          <div id="panelBody" class="panel-body">
+            <div style="margin-bottom: 10px;">
+              <button id="renameBtn" class="rename-btn" type="button">✏️ เปลี่ยนชื่อหมวด</button>
+            </div>
+
+            <form id="renameBox" class="rename-box">
+              <input id="renameInput" type="text" placeholder="ตั้งชื่อหมวดใหม่..." maxlength="28" autocomplete="off" />
+              <button class="btn-small-gold" type="submit">บันทึก</button>
+              <button id="cancelRenameBtn" class="btn-small-cancel" type="button">ยกเลิก</button>
+            </form>
+
+            <form id="addForm" class="add-row">
+              <input id="itemInput" type="text" placeholder="พิมพ์ตัวเลือกใหม่..." maxlength="40" autocomplete="off" />
+              <button class="btn-gold" type="submit">เพิ่ม</button>
+            </form>
+
+            <ul id="itemsList" class="items-list"></ul>
+
+            <div class="panel-footer">
+              <span id="countLabel">0 รายการ</span>
+              <button id="resetBtn" class="reset-btn" type="button">คืนค่าเริ่มต้น</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        ออกแบบและพัฒนาโดย <a href="https://www.tiktok.com/@ayu_9i?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer">TikTok: @ayu_9i</a>
+      </footer>
+    </div>
+  </div>
 
   <!-- Result Popup Modal -->
   <div id="resultModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalResultText">
@@ -689,6 +1045,32 @@
       <div class="modal-actions">
         <button id="closeModalBtn" class="btn-ghost" type="button">ปิดหน้าต่าง</button>
         <button id="spinAgainBtn" class="btn-gold" type="button">หมุนอีกรอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Creator Modal -->
+  <div id="creatorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="creatorTitle">
+    <div class="modal-card">
+      <div class="modal-badge">Web Creator</div>
+      <div class="creator-avatar">
+        <div class="creator-avatar-inner">AYU</div>
+      </div>
+      <div id="creatorTitle" class="creator-handle">@ayu_9i</div>
+      <p class="creator-desc">
+        ผู้สร้างและออกแบบเว็บไซต์ Royal 8 Wheels Atelier<br />
+        แวะไปติดตามผลงานและคลิปสนุกๆ ต่อได้ที่ TikTok
+      </p>
+      <div class="modal-actions">
+        <button id="closeCreatorBtn" class="btn-ghost" type="button">ปิดหน้าต่าง</button>
+        <a
+          class="btn-gold"
+          href="https://www.tiktok.com/@ayu_9i?is_from_webapp=1&sender_device=pc"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          เปิด TikTok @ayu_9i
+        </a>
       </div>
     </div>
   </div>
@@ -753,6 +1135,15 @@
     let soundEnabled = true;
     let audioCtx = null;
 
+    const toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
+    const menuToggleLabel = document.getElementById("menuToggleLabel");
+    const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+    const appGrid = document.getElementById("appGrid");
+    const itemsPanel = document.getElementById("itemsPanel");
+    const collapsePanelBtn = document.getElementById("collapsePanelBtn");
+
     const wheelTabs = document.getElementById("wheelTabs");
     const sceneBadge = document.getElementById("sceneBadge");
     const panelTitle = document.getElementById("panelTitle");
@@ -776,6 +1167,58 @@
     const modalResultText = document.getElementById("modalResultText");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const spinAgainBtn = document.getElementById("spinAgainBtn");
+
+    const openCreatorBtn = document.getElementById("openCreatorBtn");
+    const creatorModal = document.getElementById("creatorModal");
+    const closeCreatorBtn = document.getElementById("closeCreatorBtn");
+
+    function togglePanelCollapse() {
+      const collapsed = itemsPanel.classList.toggle("collapsed");
+      appGrid.classList.toggle("panel-is-collapsed", collapsed);
+      collapsePanelBtn.textContent = collapsed ? "▼ เปิดรายการ" : "▲ ซ่อนรายการ";
+      collapsePanelBtn.setAttribute("aria-expanded", String(!collapsed));
+    }
+
+    collapsePanelBtn.addEventListener("click", togglePanelCollapse);
+
+    function isMobileView() {
+      return window.innerWidth <= 860;
+    }
+
+    function updateSidebarButtonText() {
+      if (isMobileView()) {
+        const isOpen = document.body.classList.contains("mobile-drawer-open");
+        menuToggleLabel.textContent = isOpen ? "ปิดเมนูวงล้อ" : "เมนูวงล้อ (8)";
+        toggleSidebarBtn.setAttribute("aria-expanded", String(isOpen));
+      } else {
+        const isClosed = document.body.classList.contains("sidebar-closed");
+        menuToggleLabel.textContent = isClosed ? "เปิดเมนูวงล้อ" : "ซ่อนเมนูวงล้อ";
+        toggleSidebarBtn.setAttribute("aria-expanded", String(!isClosed));
+      }
+    }
+
+    function toggleSidebar() {
+      if (isMobileView()) {
+        document.body.classList.toggle("mobile-drawer-open");
+      } else {
+        document.body.classList.toggle("sidebar-closed");
+      }
+      updateSidebarButtonText();
+    }
+
+    function closeSidebar() {
+      if (isMobileView()) {
+        document.body.classList.remove("mobile-drawer-open");
+      } else {
+        document.body.classList.add("sidebar-closed");
+      }
+      updateSidebarButtonText();
+    }
+
+    toggleSidebarBtn.addEventListener("click", toggleSidebar);
+    closeSidebarBtn.addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+    window.addEventListener("resize", updateSidebarButtonText);
 
     function getCurrentWheel() {
       return wheelsState[activeIndex];
@@ -809,8 +1252,19 @@
       resultModal.classList.remove("show");
     }
 
+    function openCreatorModal() {
+      creatorModal.classList.add("show");
+    }
+
+    function closeCreatorModal() {
+      creatorModal.classList.remove("show");
+    }
+
     function openRenameBox() {
       if (isSpinning) return;
+      if (itemsPanel.classList.contains("collapsed")) {
+        togglePanelCollapse();
+      }
       isRenaming = true;
       renameBox.classList.add("open");
       renameInput.value = getCurrentWheel().name;
@@ -831,20 +1285,28 @@
         btn.className = `tab-btn ${idx === activeIndex ? "active" : ""}`;
         btn.disabled = isSpinning;
 
+        const leftWrap = document.createElement("span");
+        leftWrap.className = "tab-left";
+
         const numSpan = document.createElement("span");
         numSpan.className = "tab-num";
-        numSpan.textContent = `WHEEL 0${idx + 1}`;
+        numSpan.textContent = `0${idx + 1}`;
 
         const nameSpan = document.createElement("span");
         nameSpan.className = "tab-label";
         nameSpan.textContent = w.name;
 
-        btn.append(numSpan, nameSpan);
+        leftWrap.append(numSpan, nameSpan);
+        btn.append(leftWrap);
+
         btn.addEventListener("click", () => {
-          if (isSpinning || idx === activeIndex) return;
+          if (isSpinning) return;
           activeIndex = idx;
           closeRenameBox();
           syncAllUI();
+          if (isMobileView()) {
+            closeSidebar();
+          }
         });
         wheelTabs.appendChild(btn);
       });
@@ -956,7 +1418,7 @@
 
     function syncAllUI() {
       const wheel = getCurrentWheel();
-      sceneBadge.textContent = `วงล้อที่ ${activeIndex + 1} / 8 • ${wheel.name}`;
+      sceneBadge.textContent = `วงล้อที่ ${activeIndex + 1} / ${wheelsState.length} • ${wheel.name}`;
       panelTitle.textContent = `รายการของวงล้อที่ ${activeIndex + 1} (${wheel.name})`;
       winnerBanner.textContent = wheel.lastResult;
       renderTabs();
@@ -977,6 +1439,9 @@
 
       closePopup();
       closeRenameBox();
+      if (isMobileView()) {
+        closeSidebar();
+      }
       isSpinning = true;
       renderTabs();
       renderList();
@@ -1088,15 +1553,29 @@
       }
     });
 
+    openCreatorBtn.addEventListener("click", openCreatorModal);
+    closeCreatorBtn.addEventListener("click", closeCreatorModal);
+
+    creatorModal.addEventListener("click", (e) => {
+      if (e.target === creatorModal) {
+        closeCreatorModal();
+      }
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closePopup();
+        closeCreatorModal();
         closeRenameBox();
+        if (isMobileView()) {
+          closeSidebar();
+        }
       }
     });
 
     spinBtn.addEventListener("click", spin);
 
+    updateSidebarButtonText();
     syncAllUI();
   </script>
 </body>
