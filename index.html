@@ -11,7 +11,7 @@
     :root {
       --bg-dark: #090a0f;
       --sidebar-bg: rgba(13, 16, 24, 0.94);
-      --card-bg: rgba(18, 21, 31, 0.82);
+      --card-bg: rgba(18, 21, 31, 0.84);
       --gold-1: #fff0b3;
       --gold-2: #d4af37;
       --gold-3: #8c6719;
@@ -38,6 +38,15 @@
       overflow-x: hidden;
     }
 
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 95;
+    }
+
     /* Layout Shell */
     .shell {
       display: flex;
@@ -45,7 +54,7 @@
       width: 100%;
     }
 
-    /* Sidebar (Collapsible on Desktop & Slide Drawer on Mobile) */
+    /* Sidebar */
     .sidebar {
       width: var(--sidebar-w);
       flex-shrink: 0;
@@ -184,7 +193,6 @@
       text-align: center;
     }
 
-    /* Desktop collapsed state */
     @media (min-width: 861px) {
       body.sidebar-closed .sidebar {
         width: 0;
@@ -194,7 +202,6 @@
       }
     }
 
-    /* Mobile Drawer Mode */
     .sidebar-backdrop {
       display: none;
     }
@@ -246,7 +253,7 @@
 
     .topbar {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1160px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -310,7 +317,6 @@
       box-shadow: 0 0 22px rgba(212, 175, 55, 0.35);
     }
 
-    /* Mobile Topbar Compact Adjustment */
     @media (max-width: 640px) {
       .workspace {
         padding: 14px 14px 24px;
@@ -336,12 +342,12 @@
       }
     }
 
-    /* App Grid: Desktop Side-by-Side vs Mobile Stacked */
+    /* App Grid */
     .app {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1160px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.08fr 0.92fr;
       gap: 28px;
       align-items: start;
     }
@@ -352,7 +358,7 @@
     }
 
     .app.panel-is-collapsed .panel {
-      max-width: 440px;
+      max-width: 480px;
     }
 
     @media (max-width: 980px) {
@@ -367,7 +373,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       width: 100%;
     }
 
@@ -392,7 +398,7 @@
 
     .wheel-frame {
       position: relative;
-      width: min(440px, 88vw);
+      width: min(430px, 88vw);
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       padding: 12px;
@@ -405,7 +411,7 @@
 
     @media (max-width: 640px) {
       .wheel-frame {
-        width: min(345px, 90vw);
+        width: min(340px, 90vw);
         padding: 9px;
       }
     }
@@ -496,7 +502,7 @@
     .winner-banner {
       min-height: 52px;
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       padding: 11px 18px;
       border-radius: 16px;
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(255, 255, 255, 0.03));
@@ -512,9 +518,69 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
+    /* History Card below wheel */
+    .history-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card-bg);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 16px;
+      padding: 12px 15px;
+      backdrop-filter: blur(12px);
+    }
+
+    .history-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      color: var(--gold-1);
+      font-weight: 600;
+    }
+
+    .clear-history-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .clear-history-btn:hover {
+      color: #ff9f9f;
+      background: rgba(255, 107, 107, 0.1);
+    }
+
+    .history-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 76px;
+      overflow-y: auto;
+    }
+
+    .history-chip {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      color: var(--text-main);
+    }
+
+    .history-empty {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Right Panel */
     .panel {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       background: var(--card-bg);
       border: 1px solid var(--border-gold);
       border-radius: 22px;
@@ -554,21 +620,13 @@
       flex-wrap: wrap;
     }
 
-    .panel-title-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
     .panel-title {
       font-size: 1rem;
       font-weight: 600;
       color: var(--gold-1);
     }
 
-    .rename-btn,
-    .collapse-panel-btn {
+    .mini-btn {
       background: rgba(212, 175, 55, 0.12);
       border: 1px solid rgba(212, 175, 55, 0.35);
       color: var(--gold-1);
@@ -582,15 +640,22 @@
       transition: background 0.2s, transform 0.15s;
     }
 
-    .rename-btn:hover:not(:disabled),
-    .collapse-panel-btn:hover {
+    .mini-btn:hover:not(:disabled) {
       background: rgba(212, 175, 55, 0.22);
       transform: translateY(-1px);
     }
 
-    .rename-btn:disabled {
+    .mini-btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 11px;
     }
 
     .rename-box {
@@ -639,39 +704,47 @@
       cursor: pointer;
     }
 
-    .sound-toggle {
+    .toggle-pill {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(212, 175, 55, 0.25);
       color: var(--text-main);
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.2s, border-color 0.2s;
       white-space: nowrap;
     }
 
-    .sound-toggle:hover {
+    .toggle-pill:hover {
       background: rgba(212, 175, 55, 0.16);
+    }
+
+    .toggle-pill.on {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold-1);
+      color: var(--gold-1);
+      font-weight: 600;
     }
 
     .add-row {
       display: flex;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .add-row input {
       flex: 1;
-      min-width: 0;
-      padding: 11px 14px;
+      min-width: 150px;
+      padding: 10px 13px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(8, 10, 16, 0.75);
       color: var(--text-main);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       outline: none;
       transition: border-color 0.2s;
     }
@@ -680,8 +753,21 @@
       border-color: var(--gold-2);
     }
 
+    .weight-select {
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(12, 15, 24, 0.92);
+      color: var(--gold-1);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
     .btn-gold {
-      padding: 11px 16px;
+      padding: 10px 15px;
       border: none;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
@@ -705,7 +791,7 @@
 
     .items-list {
       list-style: none;
-      max-height: 240px;
+      max-height: 245px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -718,18 +804,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 12px;
+      gap: 8px;
+      padding: 8px 11px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .item-dot {
       width: 11px;
       height: 11px;
       border-radius: 50%;
-      margin-right: 10px;
+      margin-right: 9px;
       display: inline-block;
       flex-shrink: 0;
     }
@@ -737,9 +824,37 @@
     .item-left {
       display: flex;
       align-items: center;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-text {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .weight-cycle-btn {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold-1);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .weight-cycle-btn:hover:not(:disabled) {
+      background: rgba(212, 175, 55, 0.25);
     }
 
     .del-btn {
@@ -765,17 +880,24 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .reset-btn {
       background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-muted);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 10px;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .reset-btn:hover {
@@ -807,8 +929,8 @@
     .modal-card {
       position: relative;
       width: 100%;
-      max-width: 420px;
-      padding: 34px 26px 28px;
+      max-width: 450px;
+      padding: 32px 24px 26px;
       border-radius: 26px;
       background:
         radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.2), transparent 65%),
@@ -837,7 +959,7 @@
       background: rgba(212, 175, 55, 0.08);
       padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .modal-wheel-name {
@@ -848,37 +970,44 @@
     }
 
     .modal-subtitle {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       margin-bottom: 8px;
     }
 
     .modal-result {
-      font-size: clamp(1.55rem, 4vw, 2.1rem);
+      font-size: clamp(1.45rem, 3.8vw, 2rem);
       font-weight: 700;
       line-height: 1.35;
-      margin-bottom: 26px;
+      margin-bottom: 14px;
       background: linear-gradient(135deg, #ffffff, var(--gold-1), var(--gold-2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       word-break: break-word;
     }
 
+    .elim-note {
+      font-size: 0.8rem;
+      color: #ffd670;
+      margin-bottom: 18px;
+      min-height: 20px;
+    }
+
     .modal-actions {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     .btn-ghost {
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.05);
       color: var(--text-main);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       cursor: pointer;
       transition: background 0.2s, border-color 0.2s;
@@ -887,6 +1016,29 @@
     .btn-ghost:hover {
       background: rgba(255, 255, 255, 0.1);
       border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Data Transfer Modal */
+    .json-textarea {
+      width: 100%;
+      min-height: 155px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(8, 10, 16, 0.9);
+      color: #e8ecf8;
+      font-family: monospace;
+      font-size: 0.78rem;
+      padding: 10px 12px;
+      margin: 12px 0 16px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .modal-status {
+      font-size: 0.8rem;
+      color: var(--gold-1);
+      min-height: 20px;
+      margin-bottom: 10px;
     }
 
     /* Creator Profile Card */
@@ -946,6 +1098,7 @@
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas"></canvas>
   <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
   <div class="shell">
@@ -956,7 +1109,7 @@
         <button id="closeSidebarBtn" class="sidebar-close-btn" type="button" title="ซ่อนแถบเมนู">✕</button>
       </div>
       <nav id="wheelTabs" class="wheel-tabs"></nav>
-      <div class="sidebar-footer">กดปุ่ม ☰ ด้านบนเพื่อเปิด/ปิดเมนู</div>
+      <div class="sidebar-footer">บันทึกอัตโนมัติในเครื่อง (localStorage)</div>
     </aside>
 
     <!-- Main Workspace -->
@@ -990,22 +1143,31 @@
           <div id="winnerBanner" class="winner-banner">
             กดปุ่ม "หมุนเลย" เพื่อลุ้นผลลัพธ์ ✨
           </div>
+
+          <div class="history-card">
+            <div class="history-top">
+              <span>🕒 ประวัติการสุ่มล่าสุด</span>
+              <button id="clearHistoryBtn" class="clear-history-btn" type="button">ล้างประวัติ</button>
+            </div>
+            <div id="historyChips" class="history-chips"></div>
+          </div>
         </div>
 
         <section id="itemsPanel" class="panel">
           <div class="panel-header">
-            <div class="panel-title-group">
-              <span id="panelTitle" class="panel-title">รายการของวงล้อที่ 1</span>
-            </div>
+            <span id="panelTitle" class="panel-title">รายการของวงล้อที่ 1</span>
             <div class="panel-header-right">
-              <button id="soundToggle" class="sound-toggle" type="button">🔊 เสียง: เปิด</button>
-              <button id="collapsePanelBtn" class="collapse-panel-btn" type="button" aria-expanded="true">▲ ซ่อนรายการ</button>
+              <button id="collapsePanelBtn" class="mini-btn" type="button" aria-expanded="true">▲ ซ่อนรายการ</button>
             </div>
           </div>
 
           <div id="panelBody" class="panel-body">
-            <div style="margin-bottom: 10px;">
-              <button id="renameBtn" class="rename-btn" type="button">✏️ เปลี่ยนชื่อหมวด</button>
+            <div class="toolbar-row">
+              <button id="renameBtn" class="mini-btn" type="button">✏️ เปลี่ยนชื่อหมวด</button>
+              <button id="shuffleBtn" class="mini-btn" type="button">🔀 สุ่มสลับลำดับ</button>
+              <button id="elimToggle" class="toggle-pill" type="button">✂️ ตัดออกเมื่อสุ่มได้: ปิด</button>
+              <button id="voiceToggle" class="toggle-pill on" type="button">🗣️ อ่านออกเสียง: เปิด</button>
+              <button id="soundToggle" class="toggle-pill on" type="button">🔊 เสียงติ๊ก: เปิด</button>
             </div>
 
             <form id="renameBox" class="rename-box">
@@ -1016,6 +1178,12 @@
 
             <form id="addForm" class="add-row">
               <input id="itemInput" type="text" placeholder="พิมพ์ตัวเลือกใหม่..." maxlength="40" autocomplete="off" />
+              <select id="weightSelect" class="weight-select" title="น้ำหนักโอกาสออก">
+                <option value="1">โอกาส x1</option>
+                <option value="2">โอกาส x2</option>
+                <option value="3">โอกาส x3</option>
+                <option value="5">โอกาส x5</option>
+              </select>
               <button class="btn-gold" type="submit">เพิ่ม</button>
             </form>
 
@@ -1023,7 +1191,10 @@
 
             <div class="panel-footer">
               <span id="countLabel">0 รายการ</span>
-              <button id="resetBtn" class="reset-btn" type="button">คืนค่าเริ่มต้น</button>
+              <div class="footer-actions">
+                <button id="dataTransferBtn" class="reset-btn" type="button">สำรอง / นำเข้า JSON</button>
+                <button id="resetBtn" class="reset-btn" type="button">คืนค่าเริ่มต้น</button>
+              </div>
             </div>
           </div>
         </section>
@@ -1042,9 +1213,28 @@
       <div id="modalWheelName" class="modal-wheel-name">-</div>
       <p class="modal-subtitle">ผลลัพธ์ที่สุ่มได้คือ</p>
       <div id="modalResultText" class="modal-result">-</div>
+      <div id="elimNote" class="elim-note"></div>
       <div class="modal-actions">
         <button id="closeModalBtn" class="btn-ghost" type="button">ปิดหน้าต่าง</button>
         <button id="spinAgainBtn" class="btn-gold" type="button">หมุนอีกรอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export / Import JSON Modal -->
+  <div id="dataModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+    <div class="modal-card">
+      <div class="modal-badge">Backup & Restore</div>
+      <h2 id="dataModalTitle" class="creator-handle" style="font-size: 1.15rem;">สำรอง / นำเข้าข้อมูล (JSON)</h2>
+      <p class="creator-desc" style="margin-bottom: 8px; font-size: 0.82rem;">
+        ก๊อปรหัส JSON เก็บไว้ หรือวางรหัส JSON แล้วกด "นำเข้าข้อมูล" เพื่อโหลดรายการกลับมา
+      </p>
+      <textarea id="jsonBox" class="json-textarea" spellcheck="false"></textarea>
+      <div id="dataModalStatus" class="modal-status"></div>
+      <div class="modal-actions">
+        <button id="copyJsonBtn" class="btn-ghost" type="button">ก๊อปปี้ JSON</button>
+        <button id="importJsonBtn" class="btn-gold" type="button">นำเข้าข้อมูล</button>
+        <button id="closeDataModalBtn" class="btn-ghost" type="button">ปิด</button>
       </div>
     </div>
   </div>
@@ -1076,6 +1266,8 @@
   </div>
 
   <script>
+    const STORAGE_KEY = "royal_8_wheels_atelier_v1";
+
     // ชุดสีครบทั้ง 11 สี: แดงเข้ม ม่วงเข้ม ฟ้าเข้ม เขียว เหลือง ส้ม ชมพู ส้มอ่อน แดงอ่อน ฟ้าอ่อน ม่วงอ่อน
     const CUSTOM_11_PALETTE = [
       "#7f1d1d", // แดงเข้ม
@@ -1093,73 +1285,231 @@
 
     const LIGHT_HEX_COLORS = new Set(["#eab308", "#fdba74", "#fca5a5", "#93c5fd", "#d8b4fe"]);
 
+    // 8 วงล้อ × 35 ตัวเลือกต่อวงล้อ
     const WHEELS_CONFIG = [
       {
-        name: "รวมตัวเลือก 35 รายการ",
+        name: "วงล้อที่ 1 • มื้ออาหาร",
         palette: CUSTOM_11_PALETTE,
         defaults: [
-          "ตัวเลือก 01", "ตัวเลือก 02", "ตัวเลือก 03", "ตัวเลือก 04", "ตัวเลือก 05",
-          "ตัวเลือก 06", "ตัวเลือก 07", "ตัวเลือก 08", "ตัวเลือก 09", "ตัวเลือก 10",
-          "ตัวเลือก 11", "ตัวเลือก 12", "ตัวเลือก 13", "ตัวเลือก 14", "ตัวเลือก 15",
-          "ตัวเลือก 16", "ตัวเลือก 17", "ตัวเลือก 18", "ตัวเลือก 19", "ตัวเลือก 20",
-          "ตัวเลือก 21", "ตัวเลือก 22", "ตัวเลือก 23", "ตัวเลือก 24", "ตัวเลือก 25",
-          "ตัวเลือก 26", "ตัวเลือก 27", "ตัวเลือก 28", "ตัวเลือก 29", "ตัวเลือก 30",
-          "ตัวเลือก 31", "ตัวเลือก 32", "ตัวเลือก 33", "ตัวเลือก 34", "ตัวเลือก 35"
+          { label: "ชาบูหม่าล่า", weight: 1 }, { label: "ซูชิพรีเมียม", weight: 1 }, { label: "กะเพราไข่ดาว", weight: 1 },
+          { label: "สเต็กเนื้อ", weight: 1 }, { label: "ก๋วยเตี๋ยวต้มยำ", weight: 1 }, { label: "ข้าวหน้าเป็ด", weight: 1 },
+          { label: "ราเมนทงคตสึ", weight: 1 }, { label: "ข้าวมันไก่", weight: 1 }, { label: "ข้าวหมูกรอบ", weight: 1 },
+          { label: "พิซซ่าหน้าชีส", weight: 1 }, { label: "เบอร์เกอร์เนื้อ", weight: 1 }, { label: "ผัดไทยกุ้งสด", weight: 1 },
+          { label: "ส้มตำไก่ย่าง", weight: 1 }, { label: "ข้าวขาหมู", weight: 1 }, { label: "สุกี้แห้งทะเล", weight: 1 },
+          { label: "ต้มยำกุ้งน้ำข้น", weight: 1 }, { label: "แกงเขียวหวาน", weight: 1 }, { label: "ข้าวผัดปู", weight: 1 },
+          { label: "ก๋วยจั๊บน้ำข้น", weight: 1 }, { label: "เย็นตาโฟหม้อไฟ", weight: 1 }, { label: "หมูกระทะ", weight: 1 },
+          { label: "ปิ้งย่างยากินิกุ", weight: 1 }, { label: "ข้าวคลุกกะปิ", weight: 1 }, { label: "ข้าวยำไก่แซ่บ", weight: 1 },
+          { label: "สปาเก็ตตี้คาโบนาร่า", weight: 1 }, { label: "ข้าวหน้าเนื้อวากิว", weight: 1 }, { label: "ข้าวต้มเครื่อง", weight: 1 },
+          { label: "โจ๊กหมูใส่ไข่", weight: 1 }, { label: "เกี๊ยวซ่าทอด", weight: 1 }, { label: "ยำวุ้นเส้นทะเล", weight: 1 },
+          { label: "ข้าวผัดอเมริกัน", weight: 1 }, { label: "ผัดซีอิ๊วเส้นใหญ่", weight: 1 }, { label: "ข้าวมันไก่ทอด", weight: 1 },
+          { label: "หอยทอดกรอบ", weight: 1 }, { label: "ของหวานปิดท้าย", weight: 1 }
         ]
       },
       {
-        name: "เครื่องดื่ม",
+        name: "วงล้อที่ 2 • เครื่องดื่ม",
         palette: CUSTOM_11_PALETTE,
-        defaults: ["กาแฟดริป", "มัทฉะลาเต้", "ชาไทยเย็น", "โกโก้เข้มข้น", "อเมริกาโน่ส้ม", "โซดาบ๊วย"]
+        defaults: [
+          { label: "กาแฟดริป", weight: 1 }, { label: "มัทฉะลาเต้", weight: 1 }, { label: "ชาไทยเย็น", weight: 1 },
+          { label: "โกโก้เข้มข้น", weight: 1 }, { label: "อเมริกาโน่ส้ม", weight: 1 }, { label: "โซดาบ๊วย", weight: 1 },
+          { label: "ชานมไข่มุก", weight: 1 }, { label: "ลาเต้เย็น", weight: 1 }, { label: "คาปูชิโน่ร้อน", weight: 1 },
+          { label: "มอคค่าเย็น", weight: 1 }, { label: "ชาเขียวใส", weight: 1 }, { label: "โฮจิฉะลาเต้", weight: 1 },
+          { label: "นมสดคาราเมล", weight: 1 }, { label: "นมหมีปั่น", weight: 1 }, { label: "น้ำผึ้งมะนาวโซดา", weight: 1 },
+          { label: "เสาวรสโซดา", weight: 1 }, { label: "ลิ้นจี่ปั่น", weight: 1 }, { label: "สตรอว์เบอร์รี่โยเกิร์ต", weight: 1 },
+          { label: "ชาพีช", weight: 1 }, { label: "ชามะนาว", weight: 1 }, { label: "น้ำส้มคั้นสด", weight: 1 },
+          { label: "น้ำแอปเปิ้ล", weight: 1 }, { label: "น้ำมะพร้าวเย็น", weight: 1 }, { label: "น้ำเก๊กฮวย", weight: 1 },
+          { label: "น้ำกระเจี๊ยบ", weight: 1 }, { label: "น้ำลำไย", weight: 1 }, { label: "นมชมพูเย็น", weight: 1 },
+          { label: "โอเลี้ยง", weight: 1 }, { label: "ยกล้อ", weight: 1 }, { label: "เอสเพรสโซ่เย็น", weight: 1 },
+          { label: "ดาร์กช็อกโกแลต", weight: 1 }, { label: "ชาเขียวมะลิ", weight: 1 }, { label: "มิลค์เชกวานิลลา", weight: 1 },
+          { label: "น้ำเปล่าเย็นชื่นใจ", weight: 1 }, { label: "เมนูเซอร์ไพรส์", weight: 1 }
+        ]
       },
       {
-        name: "เที่ยว & พักผ่อน",
+        name: "วงล้อที่ 3 • เที่ยว & พักผ่อน",
         palette: CUSTOM_11_PALETTE,
-        defaults: ["เที่ยวทะเล", "ขึ้นดอยรับลม", "นอนดูหนังยาวๆ", "คาเฟ่มินิมอล", "เดินห้างชิลๆ", "นวดผ่อนคลาย"]
+        defaults: [
+          { label: "เที่ยวทะเล", weight: 1 }, { label: "ขึ้นดอยรับลม", weight: 1 }, { label: "นอนดูหนังยาวๆ", weight: 1 },
+          { label: "คาเฟ่มินิมอล", weight: 1 }, { label: "เดินห้างชิลๆ", weight: 1 }, { label: "นวดผ่อนคลาย", weight: 1 },
+          { label: "เดินตลาดกลางคืน", weight: 1 }, { label: "ถ่ายรูปสตรีท", weight: 1 }, { label: "แคมป์ปิ้งชิลๆ", weight: 1 },
+          { label: "ดูพระอาทิตย์ตก", weight: 1 }, { label: "ไหว้พระทำบุญ", weight: 1 }, { label: "พิพิธภัณฑ์ / อาร์ตแกลเลอรี", weight: 1 },
+          { label: "สวนสาธารณะ", weight: 1 }, { label: "นั่งรถไฟเล่น", weight: 1 }, { label: "โรดทริปใกล้บ้าน", weight: 1 },
+          { label: "แช่ออนเซ็น / สปา", weight: 1 }, { label: "ดูคอนเสิร์ต / ดนตรีสด", weight: 1 }, { label: "ร้องคาราโอเกะ", weight: 1 },
+          { label: "เล่นบอร์ดเกมคาเฟ่", weight: 1 }, { label: "ปิกนิกริมน้ำ", weight: 1 }, { label: "ดูดาวตอนกลางคืน", weight: 1 },
+          { label: "ช้อปปิ้งของจุ๊กจิ๊ก", weight: 1 }, { label: "ทำขนม / ทำอาหาร", weight: 1 }, { label: "ปลูกต้นไม้ / จัดสวน", weight: 1 },
+          { label: "นอนอ่านการ์ตูน", weight: 1 }, { label: "ฟังพอดแคสต์ชิลๆ", weight: 1 }, { label: "จัดห้องใหม่", weight: 1 },
+          { label: "อาบน้ำอุ่นผ่อนคลาย", weight: 1 }, { label: "เดินเล่นยามเช้า", weight: 1 }, { label: "ถ่ายคลิปลงโซเชียล", weight: 1 },
+          { label: "แวะร้านหนังสือ", weight: 1 }, { label: "นั่งจิบเครื่องดื่มชมวิว", weight: 1 }, { label: "พักผ่อนเต็มวัน", weight: 1 },
+          { label: "ทริปสั้น 1 วัน", weight: 1 }, { label: "ทริปตามใจฉัน", weight: 1 }
+        ]
       },
       {
-        name: "เกม & กิจกรรม",
+        name: "วงล้อที่ 4 • เกม & กิจกรรม",
         palette: CUSTOM_11_PALETTE,
-        defaults: ["เล่นเกมยาว 1 ชม.", "ฟังเพลงชิลๆ", "วาดรูป / แต่งภาพ", "ดูอนิเมะตอนใหม่", "จัดโต๊ะคอมใหม่", "อ่านหนังสือ"]
+        defaults: [
+          { label: "เล่นเกมยาว 1 ชม.", weight: 1 }, { label: "ฟังเพลงชิลๆ", weight: 1 }, { label: "วาดรูป / แต่งภาพ", weight: 1 },
+          { label: "ดูอนิเมะตอนใหม่", weight: 1 }, { label: "จัดโต๊ะคอมใหม่", weight: 1 }, { label: "อ่านหนังสือ", weight: 1 },
+          { label: "โหมดจัดอันดับ 1 ตา", weight: 1 }, { label: "โหมดชิลกับเพื่อน", weight: 1 }, { label: "ทำชาเลนจ์ในเกม", weight: 1 },
+          { label: "ลองเล่นตัวละครใหม่", weight: 1 }, { label: "แต่งตัวละคร / สกิน", weight: 1 }, { label: "สร้างโลก / สร้างฐาน", weight: 1 },
+          { label: "ทายคำ / เกมปริศนา", weight: 1 }, { label: "เกมจับผิดภาพ", weight: 1 }, { label: "เกมเรียงบล็อก", weight: 1 },
+          { label: "เกมแข่งรถ / วิ่ง", weight: 1 }, { label: "เกมแนวเอาชีวิตรอด", weight: 1 }, { label: "เกมแนววางแผน", weight: 1 },
+          { label: "ตัดต่อคลิปสั้น", weight: 1 }, { label: "แต่งเนื้อเพลง / เขียนไดอารี่", weight: 1 }, { label: "ฝึกพิมพ์สัมผัส", weight: 1 },
+          { label: "ทดลองเขียนโค้ด", weight: 1 }, { label: "ต่อวงจร / ทดลองฮาร์ดแวร์", weight: 1 }, { label: "ซ่อมของใช้ในบ้าน", weight: 1 },
+          { label: "ดูเบื้องหลังแอนิเมชัน", weight: 1 }, { label: "เดาตอนจบซีรีส์", weight: 1 }, { label: "ทายเพลงจากทำนอง", weight: 1 },
+          { label: "เป่ายิ้งฉุบตัดสิน", weight: 1 }, { label: "ทอยลูกเต๋าลุ้นแต้ม", weight: 1 }, { label: "จับคู่สุ่มทีม", weight: 1 },
+          { label: "แข่งทำคะแนนสูงสุด", weight: 1 }, { label: "พักเบรก 15 นาที", weight: 1 }, { label: "เล่นรอบแก้มือ", weight: 1 },
+          { label: "สุ่มกิจกรรมพิเศษ", weight: 1 }, { label: "โบนัสเล่นฟรี", weight: 1 }
+        ]
       },
       {
-        name: "โชคลาภ & รางวัล",
+        name: "วงล้อที่ 5 • โชคลาภ & รางวัล",
         palette: CUSTOM_11_PALETTE,
-        defaults: ["รางวัลใหญ่ ✨", "ได้สิทธิ์เลือกก่อน", "งดงานบ้าน 1 วัน", "ขนมฟรี 1 อย่าง", "ลุ้นรอบถัดไป", "โบนัสพิเศษ"]
+        defaults: [
+          { label: "รางวัลใหญ่ ✨", weight: 1 }, { label: "ได้สิทธิ์เลือกก่อน", weight: 1 }, { label: "งดงานบ้าน 1 วัน", weight: 1 },
+          { label: "ขนมฟรี 1 อย่าง", weight: 1 }, { label: "ลุ้นรอบถัดไป", weight: 1 }, { label: "โบนัสพิเศษ", weight: 1 },
+          { label: "โชคดีคูณสอง", weight: 1 }, { label: "ได้รับคำชมพิเศษ", weight: 1 }, { label: "สิทธิ์เปลี่ยนคำตอบได้ 1 ครั้ง", weight: 1 },
+          { label: "สิทธิ์สั่งเมนูพิเศษ", weight: 1 }, { label: "ไม่ต้องล้างจานวันนี้", weight: 1 }, { label: "ไม่ต้องทิ้งขยะวันนี้", weight: 1 },
+          { label: "สิทธิ์เลือกเพลงเปิด", weight: 1 }, { label: "สิทธิ์เลือกหนังที่ดู", weight: 1 }, { label: "ได้พักเพิ่มอีก 15 นาที", weight: 1 },
+          { label: "โชคลาภกำลังมา", weight: 1 }, { label: "แต้มนำโด่ง", weight: 1 }, { label: "บัตรผ่านด่านพิเศษ", weight: 1 },
+          { label: "รับสติกเกอร์ / ของน่ารัก", weight: 1 }, { label: "ได้เครื่องดื่มเย็นๆ 1 แก้ว", weight: 1 }, { label: "สิทธิ์ขอความช่วยเหลือ 1 ครั้ง", weight: 1 },
+          { label: "ดวงเฮงสุดๆ วันนี้", weight: 1 }, { label: "ลุ้นแจ็กพอตเล็กๆ", weight: 1 }, { label: "สิทธิ์หมุนซ้ำฟรี", weight: 1 },
+          { label: "รางวัลขวัญใจประจำรอบ", weight: 1 }, { label: "ของอร่อยรออยู่", weight: 1 }, { label: "สิทธิ์เลือกที่นั่งก่อน", weight: 1 },
+          { label: "งดรับบทลงโทษ", weight: 1 }, { label: "โบนัสแต้มเพิ่ม", weight: 1 }, { label: "ของรางวัลลึกลับ", weight: 1 },
+          { label: "โชคเข้าข้างเต็มๆ", weight: 1 }, { label: "ได้สิทธิ์เริ่มก่อน", weight: 1 }, { label: "ของขวัญชิ้นเล็ก", weight: 1 },
+          { label: "รอบนี้รอดตัว", weight: 1 }, { label: "มงลงรอบนี้ 👑", weight: 1 }
+        ]
       },
       {
-        name: "สุขภาพ & ฟิตเนส",
+        name: "วงล้อที่ 6 • สุขภาพ & ฟิตเนส",
         palette: CUSTOM_11_PALETTE,
-        defaults: ["ยืดเส้น 15 นาที", "เดินเล่น 3,000 ก้าว", "ดื่มน้ำเพิ่ม 2 แก้ว", "นอนไวคืนนี้", "วอร์มอัพเบาๆ", "พักสายตา 20 นาที"]
+        defaults: [
+          { label: "ยืดเส้น 15 นาที", weight: 1 }, { label: "เดินเล่น 3,000 ก้าว", weight: 1 }, { label: "ดื่มน้ำเพิ่ม 2 แก้ว", weight: 1 },
+          { label: "นอนไวคืนนี้", weight: 1 }, { label: "วอร์มอัพเบาๆ", weight: 1 }, { label: "พักสายตา 20 นาที", weight: 1 },
+          { label: "สควอท 20 ครั้ง", weight: 1 }, { label: "แพลงก์ 45 วินาที", weight: 1 }, { label: "กระโดดตบ 30 ครั้ง", weight: 1 },
+          { label: "ยืดคอ บ่า ไหล่", weight: 1 }, { label: "ยืดหลังส่วนล่าง", weight: 1 }, { label: "ฝึกหายใจลึกๆ 5 นาที", weight: 1 },
+          { label: "เดินขึ้นลงบันได 3 รอบ", weight: 1 }, { label: "ขี่จักรยานชิลๆ", weight: 1 }, { label: "โยคะยืดเหยียด", weight: 1 },
+          { label: "ปรับท่านั่งให้ตรง", weight: 1 }, { label: "ลดหน้าจอก่อนนอน", weight: 1 }, { label: "กินผักผลไม้เพิ่ม", weight: 1 },
+          { label: "งดน้ำหวาน 1 วัน", weight: 1 }, { label: "ล้างหน้าด้วยน้ำเย็นสดชื่น", weight: 1 }, { label: "เดินรับแดดอ่อนตอนเช้า", weight: 1 },
+          { label: "หมุนข้อมือคลายเมื่อย", weight: 1 }, { label: "เดินแกว่งแขน 10 นาที", weight: 1 }, { label: "ยืดขาหลังนั่งนาน", weight: 1 },
+          { label: "ดื่มน้ำอุ่นตอนตื่นนอน", weight: 1 }, { label: "จัดตารางนอนให้พอ", weight: 1 }, { label: "พักผ่อนสมอง 10 นาที", weight: 1 },
+          { label: "ซิตอัพ 15 ครั้ง", weight: 1 }, { label: "ลันจ์ข้างละ 10 ครั้ง", weight: 1 }, { label: "คูลดาวน์ปิดท้าย", weight: 1 },
+          { label: "เช็กความพร้อมร่างกาย", weight: 1 }, { label: "เดินเล่นรอบบ้าน", weight: 1 }, { label: "ยืดนิ้วมือคลายตึง", weight: 1 },
+          { label: "ทบทวนนิสัยสุขภาพ", weight: 1 }, { label: "ฟื้นฟูพลังเต็มร้อย", weight: 1 }
+        ]
       },
       {
-        name: "งาน & โฟกัส",
+        name: "วงล้อที่ 7 • งาน & โฟกัส",
         palette: CUSTOM_11_PALETTE,
-        defaults: ["เคลียร์งานด่วน 1 อย่าง", "ทบทวนโน้ต 20 นาที", "พักเบรก 10 นาที", "จัดไฟล์ให้เป็นระเบียบ", "ทำโจทย์ฝึก 1 ข้อ", "วางแผนพรุ่งนี้"]
+        defaults: [
+          { label: "เคลียร์งานด่วน 1 อย่าง", weight: 1 }, { label: "ทบทวนโน้ต 20 นาที", weight: 1 }, { label: "พักเบรก 10 นาที", weight: 1 },
+          { label: "จัดไฟล์ให้เป็นระเบียบ", weight: 1 }, { label: "ทำโจทย์ฝึก 1 ข้อ", weight: 1 }, { label: "วางแผนพรุ่งนี้", weight: 1 },
+          { label: "โฟกัส 25 นาที (Pomodoro)", weight: 1 }, { label: "สรุปเนื้อหาสั้นๆ 1 หน้า", weight: 1 }, { label: "เช็กงานค้างทั้งหมด", weight: 1 },
+          { label: "ลิสต์สิ่งที่ต้องทำวันนี้", weight: 1 }, { label: "อ่านบทเรียน 1 หัวข้อ", weight: 1 }, { label: "ทำแฟลชการ์ดทบทวน", weight: 1 },
+          { label: "ทดสอบความเข้าใจตัวเอง", weight: 1 }, { label: "จัดระเบียบเดสก์ท็อป", weight: 1 }, { label: "สำรองไฟล์สำคัญ", weight: 1 },
+          { label: "แก้บั๊ก / ปรับโค้ด 1 จุด", weight: 1 }, { label: "จดไอเดียใหม่ลงสมุด", weight: 1 }, { label: "อ่านเอกสารให้จบ 1 ส่วน", weight: 1 },
+          { label: "จัดลำดับความสำคัญงาน", weight: 1 }, { label: "เคลียร์กล่องข้อความ / แจ้งเตือน", weight: 1 }, { label: "ทบทวนสูตร / กฎสำคัญ", weight: 1 },
+          { label: "ซ้อมอธิบายเนื้อหา", weight: 1 }, { label: "เตรียมอุปกรณ์สำหรับงานถัดไป", weight: 1 }, { label: "เขียนสรุปสิ่งที่ได้เรียนรู้", weight: 1 },
+          { label: "ตั้งเป้าเล็กๆ 1 ข้อ", weight: 1 }, { label: "ตรวจทานงานที่ทำไปแล้ว", weight: 1 }, { label: "โฟกัสต่อเนื่อง 40 นาที", weight: 1 },
+          { label: "พักดื่มน้ำก่อนลุยต่อ", weight: 1 }, { label: "ปิดสิ่งรบกวน 30 นาที", weight: 1 }, { label: "อัปเดตความคืบหน้า", weight: 1 },
+          { label: "เก็บรายละเอียดชิ้นงาน", weight: 1 }, { label: "วางโครงร่างงานใหม่", weight: 1 }, { label: "ทบทวนคำถามที่สงสัย", weight: 1 },
+          { label: "ปิดจ็อบงานย่อย 1 ชิ้น", weight: 1 }, { label: "ให้รางวัลตัวเองหลังจบงาน", weight: 1 }
+        ]
       },
       {
-        name: "สุ่มเลข / ท้าทาย",
+        name: "วงล้อที่ 8 • สุ่มเลข / ท้าทาย",
         palette: CUSTOM_11_PALETTE,
-        defaults: ["เลข 07", "เลข 13", "เลข 24", "เลข 42", "เลข 77", "เลข 88"]
+        defaults: [
+          { label: "เลข 01", weight: 1 }, { label: "เลข 07", weight: 1 }, { label: "เลข 13", weight: 1 },
+          { label: "เลข 24", weight: 1 }, { label: "เลข 42", weight: 1 }, { label: "เลข 77", weight: 1 },
+          { label: "เลข 88", weight: 1 }, { label: "เลข 03", weight: 1 }, { label: "เลข 05", weight: 1 },
+          { label: "เลข 09", weight: 1 }, { label: "เลข 11", weight: 1 }, { label: "เลข 17", weight: 1 },
+          { label: "เลข 19", weight: 1 }, { label: "เลข 21", weight: 1 }, { label: "เลข 27", weight: 1 },
+          { label: "เลข 29", weight: 1 }, { label: "เลข 33", weight: 1 }, { label: "เลข 36", weight: 1 },
+          { label: "เลข 45", weight: 1 }, { label: "เลข 50", weight: 1 }, { label: "เลข 55", weight: 1 },
+          { label: "เลข 64", weight: 1 }, { label: "เลข 69", weight: 1 }, { label: "เลข 72", weight: 1 },
+          { label: "เลข 81", weight: 1 }, { label: "เลข 90", weight: 1 }, { label: "เลข 99", weight: 1 },
+          { label: "ท้าพูดเร็ว 3 รอบ", weight: 1 }, { label: "ท้าเลียนแบบเสียงตัวละคร", weight: 1 }, { label: "ท้าเล่าเรื่องตลก 30 วิ", weight: 1 },
+          { label: "ท้าตอบคำถามไว 3 ข้อ", weight: 1 }, { label: "ท้าทำท่าเท่ๆ 5 วิ", weight: 1 }, { label: "ท้าร้องเพลง 1 ท่อน", weight: 1 },
+          { label: "ท้าเลือกซ้ายหรือขวา", weight: 1 }, { label: "คำท้าโบนัสพิเศษ", weight: 1 }
+        ]
       }
     ];
 
-    const wheelsState = WHEELS_CONFIG.map((cfg) => ({
-      name: cfg.name,
-      defaultName: cfg.name,
-      palette: cfg.palette,
-      defaults: [...cfg.defaults],
-      items: [...cfg.defaults],
-      angle: 0,
-      lastResult: 'กดปุ่ม "หมุนเลย" เพื่อลุ้นผลลัพธ์ ✨'
-    }));
+    function cloneDefaultWheels() {
+      return WHEELS_CONFIG.map((cfg) => ({
+        name: cfg.name,
+        defaultName: cfg.name,
+        palette: cfg.palette,
+        defaults: cfg.defaults.map((d) => ({ ...d })),
+        items: cfg.defaults.map((d) => ({ ...d })),
+        angle: 0,
+        lastResult: 'กดปุ่ม "หมุนเลย" เพื่อลุ้นผลลัพธ์ ✨',
+        history: []
+      }));
+    }
 
+    let wheelsState = cloneDefaultWheels();
     let activeIndex = 0;
     let isSpinning = false;
     let isRenaming = false;
     let soundEnabled = true;
+    let voiceEnabled = true;
+    let eliminateOnWin = false;
     let audioCtx = null;
 
+    function saveToStorage() {
+      try {
+        const payload = {
+          activeIndex,
+          soundEnabled,
+          voiceEnabled,
+          eliminateOnWin,
+          wheels: wheelsState.map((w) => ({
+            name: w.name,
+            items: w.items,
+            angle: w.angle,
+            lastResult: w.lastResult,
+            history: w.history
+          }))
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        // Ignore storage quota or privacy mode errors
+      }
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.soundEnabled === "boolean") soundEnabled = parsed.soundEnabled;
+        if (typeof parsed.voiceEnabled === "boolean") voiceEnabled = parsed.voiceEnabled;
+        if (typeof parsed.eliminateOnWin === "boolean") eliminateOnWin = parsed.eliminateOnWin;
+        if (typeof parsed.activeIndex === "number" && parsed.activeIndex >= 0 && parsed.activeIndex < wheelsState.length) {
+          activeIndex = parsed.activeIndex;
+        }
+        if (Array.isArray(parsed.wheels)) {
+          parsed.wheels.forEach((savedW, idx) => {
+            if (!wheelsState[idx] || !savedW) return;
+            if (typeof savedW.name === "string" && savedW.name.trim()) {
+              wheelsState[idx].name = savedW.name.trim();
+            }
+            if (Array.isArray(savedW.items) && savedW.items.length >= 2) {
+              wheelsState[idx].items = savedW.items.map((it) => ({
+                label: String(it.label || "").trim() || "รายการ",
+                weight: Math.min(10, Math.max(1, Number(it.weight) || 1))
+              }));
+            }
+            if (typeof savedW.angle === "number") wheelsState[idx].angle = savedW.angle;
+            if (typeof savedW.lastResult === "string") wheelsState[idx].lastResult = savedW.lastResult;
+            if (Array.isArray(savedW.history)) wheelsState[idx].history = savedW.history.slice(0, 20);
+          });
+        }
+      } catch (err) {
+        // Fallback to default state if corrupted
+      }
+    }
+
+    // DOM Elements
     const toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
     const menuToggleLabel = document.getElementById("menuToggleLabel");
     const closeSidebarBtn = document.getElementById("closeSidebarBtn");
@@ -1173,29 +1523,120 @@
     const sceneBadge = document.getElementById("sceneBadge");
     const panelTitle = document.getElementById("panelTitle");
     const renameBtn = document.getElementById("renameBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const elimToggle = document.getElementById("elimToggle");
+    const voiceToggle = document.getElementById("voiceToggle");
+    const soundToggle = document.getElementById("soundToggle");
+
     const renameBox = document.getElementById("renameBox");
     const renameInput = document.getElementById("renameInput");
     const cancelRenameBtn = document.getElementById("cancelRenameBtn");
+
     const canvas = document.getElementById("wheelCanvas");
     const ctx = canvas.getContext("2d");
     const spinBtn = document.getElementById("spinBtn");
     const winnerBanner = document.getElementById("winnerBanner");
+    const historyChips = document.getElementById("historyChips");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
     const addForm = document.getElementById("addForm");
     const itemInput = document.getElementById("itemInput");
+    const weightSelect = document.getElementById("weightSelect");
     const itemsList = document.getElementById("itemsList");
     const countLabel = document.getElementById("countLabel");
     const resetBtn = document.getElementById("resetBtn");
-    const soundToggle = document.getElementById("soundToggle");
+    const dataTransferBtn = document.getElementById("dataTransferBtn");
 
     const resultModal = document.getElementById("resultModal");
     const modalWheelName = document.getElementById("modalWheelName");
     const modalResultText = document.getElementById("modalResultText");
+    const elimNote = document.getElementById("elimNote");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const spinAgainBtn = document.getElementById("spinAgainBtn");
+
+    const dataModal = document.getElementById("dataModal");
+    const jsonBox = document.getElementById("jsonBox");
+    const dataModalStatus = document.getElementById("dataModalStatus");
+    const copyJsonBtn = document.getElementById("copyJsonBtn");
+    const importJsonBtn = document.getElementById("importJsonBtn");
+    const closeDataModalBtn = document.getElementById("closeDataModalBtn");
 
     const openCreatorBtn = document.getElementById("openCreatorBtn");
     const creatorModal = document.getElementById("creatorModal");
     const closeCreatorBtn = document.getElementById("closeCreatorBtn");
+
+    // Confetti Effect
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const cctx = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti() {
+      const colors = ["#fff0b3", "#d4af37", "#ec4899", "#93c5fd", "#4ade80", "#fdba74"];
+      confettiParticles = Array.from({ length: 85 }, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: -20 - Math.random() * 140,
+        r: 4 + Math.random() * 5,
+        vx: -2.2 + Math.random() * 4.4,
+        vy: 2.8 + Math.random() * 4.2,
+        rot: Math.random() * Math.PI * 2,
+        vRot: -0.14 + Math.random() * 0.28,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      function step() {
+        cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let alive = false;
+        confettiParticles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y > confettiCanvas.height - 60) {
+            p.life -= 0.035;
+          }
+          if (p.life > 0 && p.y < confettiCanvas.height + 30) {
+            alive = true;
+            cctx.save();
+            cctx.globalAlpha = Math.max(0, p.life);
+            cctx.translate(p.x, p.y);
+            cctx.rotate(p.rot);
+            cctx.fillStyle = p.color;
+            cctx.fillRect(-p.r, -p.r * 0.6, p.r * 2, p.r * 1.2);
+            cctx.restore();
+          }
+        });
+
+        if (alive) {
+          confettiAnimId = requestAnimationFrame(step);
+        } else {
+          cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+      confettiAnimId = requestAnimationFrame(step);
+    }
+
+    function speakResult(text) {
+      if (!voiceEnabled || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(`ได้รับ ${text}`);
+        utter.lang = "th-TH";
+        utter.rate = 1.02;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        // Ignore speech synthesis errors on unsupported devices
+      }
+    }
 
     function togglePanelCollapse() {
       const collapsed = itemsPanel.classList.toggle("collapsed");
@@ -1213,7 +1654,7 @@
     function updateSidebarButtonText() {
       if (isMobileView()) {
         const isOpen = document.body.classList.contains("mobile-drawer-open");
-        menuToggleLabel.textContent = isOpen ? "ปิดเมนูวงล้อ" : "เมนูวงล้อ (8)";
+        menuToggleLabel.textContent = isOpen ? "ปิดเมนูวงล้อ" : `เมนูวงล้อ (${wheelsState.length})`;
         toggleSidebarBtn.setAttribute("aria-expanded", String(isOpen));
       } else {
         const isClosed = document.body.classList.contains("sidebar-closed");
@@ -1267,9 +1708,10 @@
       osc.stop(audioCtx.currentTime + 0.04);
     }
 
-    function openPopup(wheelTitle, winnerText) {
+    function openPopup(wheelTitle, winnerText, noteMessage = "") {
       modalWheelName.textContent = `วงล้อที่ ${activeIndex + 1} • ${wheelTitle}`;
       modalResultText.textContent = winnerText;
+      elimNote.textContent = noteMessage;
       resultModal.classList.add("show");
     }
 
@@ -1283,6 +1725,23 @@
 
     function closeCreatorModal() {
       creatorModal.classList.remove("show");
+    }
+
+    function openDataModal() {
+      dataModalStatus.textContent = "";
+      jsonBox.value = JSON.stringify(
+        wheelsState.map((w) => ({
+          name: w.name,
+          items: w.items
+        })),
+        null,
+        2
+      );
+      dataModal.classList.add("show");
+    }
+
+    function closeDataModal() {
+      dataModal.classList.remove("show");
     }
 
     function openRenameBox() {
@@ -1315,7 +1774,7 @@
 
         const numSpan = document.createElement("span");
         numSpan.className = "tab-num";
-        numSpan.textContent = `0${idx + 1}`;
+        numSpan.textContent = String(idx + 1).padStart(2, "0");
 
         const nameSpan = document.createElement("span");
         nameSpan.className = "tab-label";
@@ -1328,6 +1787,7 @@
           if (isSpinning) return;
           activeIndex = idx;
           closeRenameBox();
+          saveToStorage();
           syncAllUI();
           if (isMobileView()) {
             closeSidebar();
@@ -1359,7 +1819,7 @@
       const sliceAngle = (Math.PI * 2) / items.length;
       const fontSize = items.length >= 28 ? 14 : items.length >= 16 ? 18 : 25;
 
-      items.forEach((label, i) => {
+      items.forEach((item, i) => {
         const start = angle + i * sliceAngle;
         const end = start + sliceAngle;
         const fillHex = palette[i % palette.length];
@@ -1384,8 +1844,9 @@
         ctx.fillStyle = isLight ? "#121520" : "#fff6d1";
         ctx.font = `700 ${fontSize}px "Noto Sans Thai", sans-serif`;
 
+        const textWithWeight = item.weight > 1 ? `${item.label} (x${item.weight})` : item.label;
         const maxTextWidth = radius - 110;
-        let displayText = label;
+        let displayText = textWithWeight;
         while (ctx.measureText(displayText).width > maxTextWidth && displayText.length > 1) {
           displayText = displayText.slice(0, -2) + "…";
         }
@@ -1400,12 +1861,31 @@
       ctx.stroke();
     }
 
+    function renderHistory() {
+      const wheel = getCurrentWheel();
+      historyChips.innerHTML = "";
+      if (!wheel.history || wheel.history.length === 0) {
+        const span = document.createElement("span");
+        span.className = "history-empty";
+        span.textContent = "ยังไม่มีประวัติการสุ่มในหมวดนี้";
+        historyChips.appendChild(span);
+        return;
+      }
+
+      wheel.history.forEach((entry, idx) => {
+        const chip = document.createElement("span");
+        chip.className = "history-chip";
+        chip.textContent = `${idx === 0 ? "★ " : ""}${entry}`;
+        historyChips.appendChild(chip);
+      });
+    }
+
     function renderList() {
       const wheel = getCurrentWheel();
       const { items, palette } = wheel;
       itemsList.innerHTML = "";
 
-      items.forEach((label, index) => {
+      items.forEach((item, index) => {
         const li = document.createElement("li");
         li.className = "item-chip";
 
@@ -1418,9 +1898,28 @@
         dot.style.border = "1px solid rgba(255, 240, 179, 0.65)";
 
         const text = document.createElement("span");
-        text.textContent = label;
+        text.className = "item-text";
+        text.textContent = item.label;
 
         left.append(dot, text);
+
+        const right = document.createElement("div");
+        right.className = "item-right";
+
+        const weightBtn = document.createElement("button");
+        weightBtn.className = "weight-cycle-btn";
+        weightBtn.type = "button";
+        weightBtn.title = "คลิกเพื่อเปลี่ยนน้ำหนักโอกาสออก (x1 -> x2 -> x3 -> x5)";
+        weightBtn.textContent = `x${item.weight}`;
+        weightBtn.disabled = isSpinning;
+        weightBtn.addEventListener("click", () => {
+          const order = [1, 2, 3, 5];
+          const nextW = order[(order.indexOf(item.weight) + 1) % order.length] || 1;
+          item.weight = nextW;
+          saveToStorage();
+          drawWheel();
+          renderList();
+        });
 
         const delBtn = document.createElement("button");
         delBtn.className = "del-btn";
@@ -1431,17 +1930,31 @@
         delBtn.addEventListener("click", () => {
           if (items.length <= 2 || isSpinning) return;
           items.splice(index, 1);
+          saveToStorage();
           drawWheel();
           renderList();
         });
 
-        li.append(left, delBtn);
+        right.append(weightBtn, delBtn);
+        li.append(left, right);
         itemsList.appendChild(li);
       });
 
       countLabel.textContent = `${items.length} รายการ`;
       spinBtn.disabled = isSpinning || items.length < 2;
       renameBtn.disabled = isSpinning;
+      shuffleBtn.disabled = isSpinning || items.length < 2;
+    }
+
+    function updateModePills() {
+      elimToggle.textContent = eliminateOnWin ? "✂️ ตัดออกเมื่อสุ่มได้: เปิด" : "✂️ ตัดออกเมื่อสุ่มได้: ปิด";
+      elimToggle.classList.toggle("on", eliminateOnWin);
+
+      voiceToggle.textContent = voiceEnabled ? "🗣️ อ่านออกเสียง: เปิด" : "🗣️ อ่านออกเสียง: ปิด";
+      voiceToggle.classList.toggle("on", voiceEnabled);
+
+      soundToggle.textContent = soundEnabled ? "🔊 เสียงติ๊ก: เปิด" : "🔇 เสียงติ๊ก: ปิด";
+      soundToggle.classList.toggle("on", soundEnabled);
     }
 
     function syncAllUI() {
@@ -1449,9 +1962,11 @@
       sceneBadge.textContent = `วงล้อที่ ${activeIndex + 1} / ${wheelsState.length} • ${wheel.name}`;
       panelTitle.textContent = `รายการของวงล้อที่ ${activeIndex + 1} (${wheel.name})`;
       winnerBanner.textContent = wheel.lastResult;
+      updateModePills();
       renderTabs();
       drawWheel();
       renderList();
+      renderHistory();
     }
 
     function getWinnerIndex(finalAngle, count) {
@@ -1459,6 +1974,16 @@
       const pointerAngle = (-Math.PI / 2 - finalAngle) % (Math.PI * 2);
       const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
       return Math.floor(normalized / sliceAngle) % count;
+    }
+
+    function pickWeightedIndex(items) {
+      const totalWeight = items.reduce((sum, it) => sum + (Number(it.weight) || 1), 0);
+      let roll = Math.random() * totalWeight;
+      for (let i = 0; i < items.length; i++) {
+        roll -= Number(items[i].weight) || 1;
+        if (roll <= 0) return i;
+      }
+      return items.length - 1;
     }
 
     function spin() {
@@ -1475,14 +2000,19 @@
       renderList();
       winnerBanner.textContent = `กำลังหมุน "${wheel.name}"...`;
 
+      const chosenIdx = pickWeightedIndex(wheel.items);
+      const sliceAngle = (Math.PI * 2) / wheel.items.length;
+      const centerOfChosen = chosenIdx * sliceAngle + sliceAngle / 2;
+      const desiredModAngle = ((-Math.PI / 2 - centerOfChosen) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+
       const startAngle = wheel.angle;
+      const currentMod = ((startAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const deltaToTarget = ((desiredModAngle - currentMod) + Math.PI * 2) % (Math.PI * 2);
       const extraSpins = (6 + Math.floor(Math.random() * 4)) * Math.PI * 2;
-      const randomOffset = Math.random() * Math.PI * 2;
-      const targetAngle = startAngle + extraSpins + randomOffset;
+      const targetAngle = startAngle + extraSpins + deltaToTarget;
+
       const duration = 4400;
       const startTime = performance.now();
-
-      const sliceAngle = (Math.PI * 2) / wheel.items.length;
       let lastTickIndex = Math.floor(startAngle / sliceAngle);
 
       function easeOutQuart(t) {
@@ -1509,18 +2039,71 @@
           wheel.angle = targetAngle % (Math.PI * 2);
           drawWheel();
           const winIdx = getWinnerIndex(wheel.angle, wheel.items.length);
-          const winner = wheel.items[winIdx];
-          wheel.lastResult = `🎉 ได้รับ: ${winner}`;
+          const winnerObj = wheel.items[winIdx];
+          const winnerLabel = winnerObj.label;
+
+          wheel.lastResult = `🎉 ได้รับ: ${winnerLabel}`;
           winnerBanner.textContent = wheel.lastResult;
+          wheel.history = [winnerLabel, ...(wheel.history || [])].slice(0, 20);
+
+          let removedMsg = "";
+          if (eliminateOnWin && wheel.items.length > 2) {
+            wheel.items.splice(winIdx, 1);
+            removedMsg = `✂️ ตัด "${winnerLabel}" ออกจากวงล้อแล้ว (เหลือ ${wheel.items.length} รายการ)`;
+          } else if (eliminateOnWin && wheel.items.length <= 2) {
+            removedMsg = "⚠️ เหลือ 2 รายการสุดท้าย ระบบจึงเก็บไว้ให้หมุนต่อได้";
+          }
+
+          saveToStorage();
           isSpinning = false;
           renderTabs();
+          drawWheel();
           renderList();
-          openPopup(wheel.name, winner);
+          renderHistory();
+          launchConfetti();
+          speakResult(winnerLabel);
+          openPopup(wheel.name, winnerLabel, removedMsg);
         }
       }
 
       requestAnimationFrame(frame);
     }
+
+    shuffleBtn.addEventListener("click", () => {
+      if (isSpinning) return;
+      const wheel = getCurrentWheel();
+      for (let i = wheel.items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [wheel.items[i], wheel.items[j]] = [wheel.items[j], wheel.items[i]];
+      }
+      saveToStorage();
+      drawWheel();
+      renderList();
+    });
+
+    elimToggle.addEventListener("click", () => {
+      eliminateOnWin = !eliminateOnWin;
+      saveToStorage();
+      updateModePills();
+    });
+
+    voiceToggle.addEventListener("click", () => {
+      voiceEnabled = !voiceEnabled;
+      saveToStorage();
+      updateModePills();
+    });
+
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      saveToStorage();
+      updateModePills();
+    });
+
+    clearHistoryBtn.addEventListener("click", () => {
+      getCurrentWheel().history = [];
+      saveToStorage();
+      renderHistory();
+    });
 
     renameBtn.addEventListener("click", () => {
       if (isRenaming) {
@@ -1540,6 +2123,7 @@
       if (!nextName) return;
       getCurrentWheel().name = nextName;
       closeRenameBox();
+      saveToStorage();
       syncAllUI();
     });
 
@@ -1548,8 +2132,11 @@
       if (isSpinning) return;
       const val = itemInput.value.trim();
       if (!val) return;
-      getCurrentWheel().items.push(val);
+      const wVal = Number(weightSelect.value) || 1;
+      getCurrentWheel().items.push({ label: val, weight: wVal });
       itemInput.value = "";
+      weightSelect.value = "1";
+      saveToStorage();
       drawWheel();
       renderList();
     });
@@ -1558,15 +2145,57 @@
       if (isSpinning) return;
       const wheel = getCurrentWheel();
       wheel.name = wheel.defaultName;
-      wheel.items = [...wheel.defaults];
+      wheel.items = wheel.defaults.map((d) => ({ ...d }));
+      wheel.history = [];
       wheel.lastResult = 'กดปุ่ม "หมุนเลย" เพื่อลุ้นผลลัพธ์ ✨';
       closeRenameBox();
+      saveToStorage();
       syncAllUI();
     });
 
-    soundToggle.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundToggle.textContent = soundEnabled ? "🔊 เสียง: เปิด" : "🔇 เสียง: ปิด";
+    dataTransferBtn.addEventListener("click", openDataModal);
+    closeDataModalBtn.addEventListener("click", closeDataModal);
+
+    copyJsonBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(jsonBox.value);
+        dataModalStatus.textContent = "✅ ก๊อปปี้โค้ด JSON ลงคลิปบอร์ดแล้ว";
+      } catch (err) {
+        jsonBox.select();
+        document.execCommand("copy");
+        dataModalStatus.textContent = "✅ เลือก/ก๊อปปี้โค้ด JSON เรียบร้อย";
+      }
+    });
+
+    importJsonBtn.addEventListener("click", () => {
+      try {
+        const imported = JSON.parse(jsonBox.value);
+        if (!Array.isArray(imported) || imported.length === 0) {
+          dataModalStatus.textContent = "❌ รูปแบบ JSON ไม่ถูกต้อง ต้องเป็นอาเรย์ของวงล้อ";
+          return;
+        }
+        imported.forEach((src, idx) => {
+          if (!wheelsState[idx] || !src) return;
+          if (typeof src.name === "string" && src.name.trim()) {
+            wheelsState[idx].name = src.name.trim();
+          }
+          if (Array.isArray(src.items) && src.items.length >= 2) {
+            wheelsState[idx].items = src.items.map((it) =>
+              typeof it === "string"
+                ? { label: it.trim() || "รายการ", weight: 1 }
+                : {
+                    label: String(it.label || "").trim() || "รายการ",
+                    weight: Math.min(10, Math.max(1, Number(it.weight) || 1))
+                  }
+            );
+          }
+        });
+        saveToStorage();
+        syncAllUI();
+        dataModalStatus.textContent = "✅ นำเข้าข้อมูลและบันทึกเรียบร้อย!";
+      } catch (err) {
+        dataModalStatus.textContent = "❌ อ่าน JSON ไม่ได้ ตรวจสอบเครื่องหมายจุลภาคหรือวงเล็บอีกครั้ง";
+      }
     });
 
     closeModalBtn.addEventListener("click", closePopup);
@@ -1590,10 +2219,17 @@
       }
     });
 
+    dataModal.addEventListener("click", (e) => {
+      if (e.target === dataModal) {
+        closeDataModal();
+      }
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closePopup();
         closeCreatorModal();
+        closeDataModal();
         closeRenameBox();
         if (isMobileView()) {
           closeSidebar();
@@ -1603,6 +2239,7 @@
 
     spinBtn.addEventListener("click", spin);
 
+    loadFromStorage();
     updateSidebarButtonText();
     syncAllUI();
   </script>
