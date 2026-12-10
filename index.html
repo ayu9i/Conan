@@ -1647,7 +1647,7 @@
       if (!voiceEnabled || !("speechSynthesis" in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(`ได้รับ ${text}`);
+        const utter = new SpeechSynthesisUtterance(` ${text}`);
         utter.lang = "th-TH";
         utter.rate = 1.02;
         window.speechSynthesis.speak(utter);
@@ -2060,7 +2060,7 @@
           const winnerObj = wheel.items[winIdx];
           const winnerLabel = winnerObj.label;
 
-          wheel.lastResult = `🎉 : ${winnerLabel}`;
+          wheel.lastResult = `🎉 ได้รับ : ${winnerLabel}`;
           winnerBanner.textContent = wheel.lastResult;
           wheel.history = [winnerLabel, ...(wheel.history || [])].slice(0, 20);
 
