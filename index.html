@@ -1276,54 +1276,56 @@
 
     // ชุดสีครบทั้ง 11 สี: แดงเข้ม ม่วงเข้ม ฟ้าเข้ม เขียว เหลือง ส้ม ชมพู ส้มอ่อน แดงอ่อน ฟ้าอ่อน ม่วงอ่อน
     const CUSTOM_11_PALETTE = [
-      "#7f1d1d", // แดงเข้ม
-      "#4c1d95", // ม่วงเข้ม
-      "#1e3a8a", // ฟ้าเข้ม
-      "#16a34a", // เขียว
-      "#eab308", // เหลือง
-      "#f97316", // ส้ม
-      "#ec4899", // ชมพู
-      "#fdba74", // ส้มอ่อน
-      "#fca5a5", // แดงอ่อน
-      "#93c5fd", // ฟ้าอ่อน
-      "#d8b4fe"  // ม่วงอ่อน
-    ];
+  "#7f1d1d", // แดงเข้ม
+  "#4c1d95", // ม่วงเข้ม
+  "#1e3a8a", // ฟ้าเข้ม
+  "#16a34a", // เขียว
+  "#eab308", // เหลือง
+  "#f97316", // ส้ม
+  "#ec4899", // ชมพู
+  "#fdba74", // ส้มอ่อน
+  "#fca5a5", // แดงอ่อน
+  "#93c5fd", // ฟ้าอ่อน
+  "#d8b4fe"  // ม่วงอ่อน
+];
 
-    const LIGHT_HEX_COLORS = new Set(["#eab308", "#fdba74", "#fca5a5", "#93c5fd", "#d8b4fe"]);
+function make35Items(prefix) {
+  return Array.from({ length: 35 }, (_, i) => ({
+    label: `${prefix} ${String(i + 1).padStart(2, "0")}`,
+    weight: 1
+  }));
+}
 
-    function make35Items(prefix) {
-      return Array.from({ length: 35 }, (_, i) => ({
-        label: `${prefix} ${String(i + 1).padStart(2, "0")}`,
-        weight: 1
-      }));
-    }
-
-    const WHEELS_CONFIG = [
-      {
-      name: "รวมตัวเลือก 35 รายการ",
-        palette: CUSTOM_11_PALETTE,
-        defaults: [
-          "ตัวเลือก 01", "ตัวเลือก 02", "ตัวเลือก 03", "ตัวเลือก 04", "ตัวเลือก 05",
-          "ตัวเลือก 06", "ตัวเลือก 07", "ตัวเลือก 08", "ตัวเลือก 09", "ตัวเลือก 10",
-          "ตัวเลือก 11", "ตัวเลือก 12", "ตัวเลือก 13", "ตัวเลือก 14", "ตัวเลือก 15",
-          "ตัวเลือก 16", "ตัวเลือก 17", "ตัวเลือก 18", "ตัวเลือก 19", "ตัวเลือก 20",
-          "ตัวเลือก 21", "ตัวเลือก 22", "ตัวเลือก 23", "ตัวเลือก 24", "ตัวเลือก 25",
-          "ตัวเลือก 26", "ตัวเลือก 27", "ตัวเลือก 28", "ตัวเลือก 29", "ตัวเลือก 30",
-          "ตัวเลือก 31", "ตัวเลือก 32", "ตัวเลือก 33", "ตัวเลือก 34", "ตัวเลือก 35"
-        ]
+const WHEELS_CONFIG = [
+  { name: "วงล้อที่ 1", palette: CUSTOM_11_PALETTE, defaults: make35Items("ตัวเลือก 1-") },
+  { name: "วงล้อที่ 2", palette: CUSTOM_11_PALETTE, defaults: make35Items("ตัวเลือก 2-") },
+  { name: "วงล้อที่ 3", palette: CUSTOM_11_PALETTE, defaults: make35Items("ตัวเลือก 3-") },
+  { name: "วงล้อที่ 4", palette: CUSTOM_11_PALETTE, defaults: make35Items("ตัวเลือก 4-") },
+  { name: "วงล้อที่ 5", palette: CUSTOM_11_PALETTE, defaults: make35Items("ตัวเลือก 5-") },
+  { name: "วงล้อที่ 6", palette: CUSTOM_11_PALETTE, defaults: make35Items("ตัวเลือก 6-") },
+  { name: "วงล้อที่ 7", palette: CUSTOM_11_PALETTE, defaults: make35Items("ตัวเลือก 7-") },
+  { name: "วงล้อที่ 8", palette: CUSTOM_11_PALETTE, defaults: make35Items("ตัวเลือก 8-") }
+];
       },
       {
-        name: "รวมตัวเลือก 35 รายการ",
-        palette: CUSTOM_11_PALETTE,
-        defaults: [
-          "ตัวเลือก 01", "ตัวเลือก 02", "ตัวเลือก 03", "ตัวเลือก 04", "ตัวเลือก 05",
-          "ตัวเลือก 06", "ตัวเลือก 07", "ตัวเลือก 08", "ตัวเลือก 09", "ตัวเลือก 10",
-          "ตัวเลือก 11", "ตัวเลือก 12", "ตัวเลือก 13", "ตัวเลือก 14", "ตัวเลือก 15",
-          "ตัวเลือก 16", "ตัวเลือก 17", "ตัวเลือก 18", "ตัวเลือก 19", "ตัวเลือก 20",
-          "ตัวเลือก 21", "ตัวเลือก 22", "ตัวเลือก 23", "ตัวเลือก 24", "ตัวเลือก 25",
-          "ตัวเลือก 26", "ตัวเลือก 27", "ตัวเลือก 28", "ตัวเลือก 29", "ตัวเลือก 30",
-          "ตัวเลือก 31", "ตัวเลือก 32", "ตัวเลือก 33", "ตัวเลือก 34", "ตัวเลือก 35"
-        ]
+      {
+  name: "วงล้อที่ 1",
+  palette: CUSTOM_11_PALETTE,
+  defaults: [
+    { label: "ข้อ 1", ท่าทาง: 1 }, { label: "ข้อ 2", weight: 1 }, { label: "ข้อ 3", weight: 1 },
+    { label: "ข้อ 4", คารง: 1 }, { label: "ข้อ 5", weight: 1 }, { label: "ข้อ 6", weight: 1 },
+    { label: "ข้อ 7", ดาม: 1 }, { label: "ข้อ 8", weight: 1 }, { label: "ข้อ 9", weight: 1 },
+    { label: "ข้อ 10", อาหาร: 1 }, { label: "ข้อ 11", weight: 1 }, { label: "ข้อ 12", weight: 1 },
+    { label: "ข้อ 13", weight: 1 }, { label: "ข้อ 14", weight: 1 }, { label: "ข้อ 15", weight: 1 },
+    { label: "ข้อ 16", weight: 1 }, { label: "ข้อ 17", weight: 1 }, { label: "ข้อ 18", weight: 1 },
+    { label: "ข้อ 19", weight: 1 }, { label: "ข้อ 20", weight: 1 }, { label: "ข้อ 21", weight: 1 },
+    { label: "ข้อ 22", weight: 1 }, { label: "ข้อ 23", weight: 1 }, { label: "ข้อ 24", weight: 1 },
+    { label: "ข้อ 25", weight: 1 }, { label: "ข้อ 26", weight: 1 }, { label: "ข้อ 27", weight: 1 },
+    { label: "ข้อ 28", weight: 1 }, { label: "ข้อ 29", weight: 1 }, { label: "ข้อ 30", weight: 1 },
+    { label: "ข้อ 31", weight: 1 }, { label: "ข้อ 32", weight: 1 }, { label: "ข้อ 33", weight: 1 },
+    { label: "ข้อ 34", weight: 1 }, { label: "ข้อ 35", weight: 1 }
+  ]
+};
       },
       {
         name: "รวมตัวเลือก 35 รายการ",
