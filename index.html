@@ -1266,8 +1266,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "royal_8_wheels_atelier_v1";
-
+    const STORAGE_KEY = "royal_8_wheels_atelier_v2";
     // ชุดสีครบทั้ง 11 สี: แดงเข้ม ม่วงเข้ม ฟ้าเข้ม เขียว เหลือง ส้ม ชมพู ส้มอ่อน แดงอ่อน ฟ้าอ่อน ม่วงอ่อน
     const CUSTOM_11_PALETTE = [
       "#7f1d1d", // แดงเข้ม
@@ -1476,6 +1475,27 @@
       }
     }
 
+   function saveToStorage() {
+      try {
+        const payload = {
+          activeIndex,
+          soundEnabled,
+          voiceEnabled,
+          eliminateOnWin,
+          wheels: wheelsState.map((w) => ({
+            name: w.name,
+            items: w.items,
+            angle: w.angle,
+            lastResult: w.lastResult,
+            history: w.history
+          }))
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        // Ignore storage quota or privacy mode errors
+      }
+    }
+
     function loadFromStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1484,7 +1504,11 @@
         if (typeof parsed.soundEnabled === "boolean") soundEnabled = parsed.soundEnabled;
         if (typeof parsed.voiceEnabled === "boolean") voiceEnabled = parsed.voiceEnabled;
         if (typeof parsed.eliminateOnWin === "boolean") eliminateOnWin = parsed.eliminateOnWin;
-        if (typeof parsed.activeIndex === "number" && parsed.activeIndex >= 0 && parsed.activeIndex < wheelsState.length) {
+        if (
+          typeof parsed.activeIndex === "number" &&
+          parsed.activeIndex >= 0 &&
+          parsed.activeIndex < wheelsState.length
+        ) {
           activeIndex = parsed.activeIndex;
         }
         if (Array.isArray(parsed.wheels)) {
@@ -1494,10 +1518,15 @@
               wheelsState[idx].name = savedW.name.trim();
             }
             if (Array.isArray(savedW.items) && savedW.items.length >= 2) {
-              wheelsState[idx].items = savedW.items.map((it) => ({
-                label: String(it.label || "").trim() || "รายการ",
-                weight: Math.min(10, Math.max(1, Number(it.weight) || 1))
-              }));
+              wheelsState[idx].items = savedW.items
+                .filter((it) => it && typeof it.label === "string" && it.label.trim().length > 0)
+                .map((it) => ({
+                  label: it.label.trim(),
+                  weight: Math.min(10, Math.max(1, Number(it.weight) || 1))
+                }));
+              if (wheelsState[idx].items.length < 2) {
+                wheelsState[idx].items = wheelsState[idx].defaults.map((d) => ({ ...d }));
+              }
             }
             if (typeof savedW.angle === "number") wheelsState[idx].angle = savedW.angle;
             if (typeof savedW.lastResult === "string") wheelsState[idx].lastResult = savedW.lastResult;
@@ -1508,7 +1537,6 @@
         // Fallback to default state if corrupted
       }
     }
-
     // DOM Elements
     const toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
     const menuToggleLabel = document.getElementById("menuToggleLabel");
