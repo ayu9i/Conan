@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>วงล้อสุ่มกิจจกรรม ต่างๆ</title>
+  <title>Royal 8 Spin Wheels</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -392,7 +392,7 @@
 
     .wheel-frame {
       position: relative;
-      width: min(410px, 86vw);
+      width: min(440px, 88vw);
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       padding: 12px;
@@ -405,7 +405,7 @@
 
     @media (max-width: 640px) {
       .wheel-frame {
-        width: min(335px, 88vw);
+        width: min(345px, 90vw);
         padding: 9px;
       }
     }
@@ -454,15 +454,15 @@
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 15;
-      width: 82px;
-      height: 82px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
       border: 3px solid var(--gold-1);
       background: radial-gradient(circle at 30% 30%, #2b2412, #0d0f16 80%);
       color: var(--gold-1);
       font-family: 'Noto Sans Thai', sans-serif;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       letter-spacing: 0.5px;
       cursor: pointer;
       box-shadow:
@@ -473,9 +473,9 @@
 
     @media (max-width: 640px) {
       .spin-btn {
-        width: 72px;
-        height: 72px;
-        font-size: 0.9rem;
+        width: 68px;
+        height: 68px;
+        font-size: 0.86rem;
       }
     }
 
@@ -496,7 +496,7 @@
     .winner-banner {
       min-height: 52px;
       width: 100%;
-      max-width: 410px;
+      max-width: 440px;
       padding: 11px 18px;
       border-radius: 16px;
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(255, 255, 255, 0.03));
@@ -705,11 +705,11 @@
 
     .items-list {
       list-style: none;
-      max-height: 230px;
+      max-height: 240px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 14px;
       padding-right: 4px;
     }
@@ -718,16 +718,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .item-dot {
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       margin-right: 10px;
       display: inline-block;
@@ -982,7 +982,7 @@
           <div class="wheel-frame">
             <div class="pointer" aria-hidden="true"></div>
             <div class="wheel-inner">
-              <canvas id="wheelCanvas" width="800" height="800"></canvas>
+              <canvas id="wheelCanvas" width="880" height="880"></canvas>
               <button id="spinBtn" class="spin-btn" type="button">หมุนเลย</button>
             </div>
           </div>
@@ -1076,45 +1076,70 @@
   </div>
 
   <script>
+    // ชุดสีครบทั้ง 11 สี: แดงเข้ม ม่วงเข้ม ฟ้าเข้ม เขียว เหลือง ส้ม ชมพู ส้มอ่อน แดงอ่อน ฟ้าอ่อน ม่วงอ่อน
+    const CUSTOM_11_PALETTE = [
+      "#7f1d1d", // แดงเข้ม
+      "#4c1d95", // ม่วงเข้ม
+      "#1e3a8a", // ฟ้าเข้ม
+      "#16a34a", // เขียว
+      "#eab308", // เหลือง
+      "#f97316", // ส้ม
+      "#ec4899", // ชมพู
+      "#fdba74", // ส้มอ่อน
+      "#fca5a5", // แดงอ่อน
+      "#93c5fd", // ฟ้าอ่อน
+      "#d8b4fe"  // ม่วงอ่อน
+    ];
+
+    const LIGHT_HEX_COLORS = new Set(["#eab308", "#fdba74", "#fca5a5", "#93c5fd", "#d8b4fe"]);
+
     const WHEELS_CONFIG = [
       {
-        name: "มื้ออาหาร",
-        palette: palette: ["#7f1d1d", "#4c1d95", "#1e3a8a", "#16a34a", "#eab308", "#f97316", "#ec4899", "#fdba74", "#fca5a5", "#93c5fd", "#d8b4fe"],
-        defaults: ["ชาบูหม่าล่า", "ซูชิพรีเมียม", "กะเพราไข่ดาว", "สเต็กเนื้อ", "ก๋วยเตี๋ยวต้มยำ", "ข้าวหน้าเป็ด"]
+        name: "รวมตัวเลือก 35 รายการ",
+        palette: CUSTOM_11_PALETTE,
+        defaults: [
+          "ตัวเลือก 01", "ตัวเลือก 02", "ตัวเลือก 03", "ตัวเลือก 04", "ตัวเลือก 05",
+          "ตัวเลือก 06", "ตัวเลือก 07", "ตัวเลือก 08", "ตัวเลือก 09", "ตัวเลือก 10",
+          "ตัวเลือก 11", "ตัวเลือก 12", "ตัวเลือก 13", "ตัวเลือก 14", "ตัวเลือก 15",
+          "ตัวเลือก 16", "ตัวเลือก 17", "ตัวเลือก 18", "ตัวเลือก 19", "ตัวเลือก 20",
+          "ตัวเลือก 21", "ตัวเลือก 22", "ตัวเลือก 23", "ตัวเลือก 24", "ตัวเลือก 25",
+          "ตัวเลือก 26", "ตัวเลือก 27", "ตัวเลือก 28", "ตัวเลือก 29", "ตัวเลือก 30",
+          "ตัวเลือก 31", "ตัวเลือก 32", "ตัวเลือก 33", "ตัวเลือก 34", "ตัวเลือก 35"
+        ]
       },
       {
         name: "เครื่องดื่ม",
-        palette: ["#7f1d1d", "#4c1d95", "#1e3a8a", "#16a34a", "#eab308", "#f97316", "#ec4899", "#fdba74", "#fca5a5", "#93c5fd", "#d8b4fe"],
+        palette: CUSTOM_11_PALETTE,
         defaults: ["กาแฟดริป", "มัทฉะลาเต้", "ชาไทยเย็น", "โกโก้เข้มข้น", "อเมริกาโน่ส้ม", "โซดาบ๊วย"]
       },
       {
         name: "เที่ยว & พักผ่อน",
-       palette: ["#7f1d1d", "#4c1d95", "#1e3a8a", "#16a34a", "#eab308", "#f97316", "#ec4899", "#fdba74", "#fca5a5", "#93c5fd", "#d8b4fe"],
+        palette: CUSTOM_11_PALETTE,
         defaults: ["เที่ยวทะเล", "ขึ้นดอยรับลม", "นอนดูหนังยาวๆ", "คาเฟ่มินิมอล", "เดินห้างชิลๆ", "นวดผ่อนคลาย"]
       },
       {
         name: "เกม & กิจกรรม",
-        palette: ["#241633", "#15282c", "#2c1b12", "#1a2b1c", "#2d1624", "#1b2036"],
+        palette: CUSTOM_11_PALETTE,
         defaults: ["เล่นเกมยาว 1 ชม.", "ฟังเพลงชิลๆ", "วาดรูป / แต่งภาพ", "ดูอนิเมะตอนใหม่", "จัดโต๊ะคอมใหม่", "อ่านหนังสือ"]
       },
       {
         name: "โชคลาภ & รางวัล",
-        palette: ["#7f1d1d", "#4c1d95", "#1e3a8a", "#16a34a", "#eab308", "#f97316", "#ec4899", "#fdba74", "#fca5a5", "#93c5fd", "#d8b4fe"],
+        palette: CUSTOM_11_PALETTE,
         defaults: ["รางวัลใหญ่ ✨", "ได้สิทธิ์เลือกก่อน", "งดงานบ้าน 1 วัน", "ขนมฟรี 1 อย่าง", "ลุ้นรอบถัดไป", "โบนัสพิเศษ"]
       },
       {
         name: "สุขภาพ & ฟิตเนส",
-      palette: ["#7f1d1d", "#4c1d95", "#1e3a8a", "#16a34a", "#eab308", "#f97316", "#ec4899", "#fdba74", "#fca5a5", "#93c5fd", "#d8b4fe"],
+        palette: CUSTOM_11_PALETTE,
         defaults: ["ยืดเส้น 15 นาที", "เดินเล่น 3,000 ก้าว", "ดื่มน้ำเพิ่ม 2 แก้ว", "นอนไวคืนนี้", "วอร์มอัพเบาๆ", "พักสายตา 20 นาที"]
       },
       {
         name: "งาน & โฟกัส",
-       palette: ["#7f1d1d", "#4c1d95", "#1e3a8a", "#16a34a", "#eab308", "#f97316", "#ec4899", "#fdba74", "#fca5a5", "#93c5fd", "#d8b4fe"],
+        palette: CUSTOM_11_PALETTE,
         defaults: ["เคลียร์งานด่วน 1 อย่าง", "ทบทวนโน้ต 20 นาที", "พักเบรก 10 นาที", "จัดไฟล์ให้เป็นระเบียบ", "ทำโจทย์ฝึก 1 ข้อ", "วางแผนพรุ่งนี้"]
       },
       {
         name: "สุ่มเลข / ท้าทาย",
-        palette: ["#7f1d1d", "#4c1d95", "#1e3a8a", "#16a34a", "#eab308", "#f97316", "#ec4899", "#fdba74", "#fca5a5", "#93c5fd", "#d8b4fe"],
+        palette: CUSTOM_11_PALETTE,
         defaults: ["เลข 07", "เลข 13", "เลข 24", "เลข 42", "เลข 77", "เลข 88"]
       }
     ];
@@ -1332,20 +1357,23 @@
       }
 
       const sliceAngle = (Math.PI * 2) / items.length;
+      const fontSize = items.length >= 28 ? 14 : items.length >= 16 ? 18 : 25;
 
       items.forEach((label, i) => {
         const start = angle + i * sliceAngle;
         const end = start + sliceAngle;
+        const fillHex = palette[i % palette.length];
+        const isLight = LIGHT_HEX_COLORS.has(fillHex.toLowerCase());
 
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.arc(cx, cy, radius, start, end);
         ctx.closePath();
-        ctx.fillStyle = palette[i % palette.length];
+        ctx.fillStyle = fillHex;
         ctx.fill();
 
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = "rgba(212, 175, 55, 0.55)";
+        ctx.lineWidth = items.length >= 25 ? 1.5 : 2.5;
+        ctx.strokeStyle = "rgba(255, 240, 179, 0.55)";
         ctx.stroke();
 
         ctx.save();
@@ -1353,15 +1381,15 @@
         ctx.rotate(start + sliceAngle / 2);
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = "#fff3c4";
-        ctx.font = `600 ${items.length > 10 ? 22 : 26}px "Noto Sans Thai", sans-serif`;
+        ctx.fillStyle = isLight ? "#121520" : "#fff6d1";
+        ctx.font = `700 ${fontSize}px "Noto Sans Thai", sans-serif`;
 
-        const maxTextWidth = radius - 120;
+        const maxTextWidth = radius - 110;
         let displayText = label;
         while (ctx.measureText(displayText).width > maxTextWidth && displayText.length > 1) {
           displayText = displayText.slice(0, -2) + "…";
         }
-        ctx.fillText(displayText, radius - 28, 0);
+        ctx.fillText(displayText, radius - 22, 0);
         ctx.restore();
       });
 
@@ -1387,7 +1415,7 @@
         const dot = document.createElement("span");
         dot.className = "item-dot";
         dot.style.background = palette[index % palette.length];
-        dot.style.border = "1px solid rgba(212, 175, 55, 0.65)";
+        dot.style.border = "1px solid rgba(255, 240, 179, 0.65)";
 
         const text = document.createElement("span");
         text.textContent = label;
