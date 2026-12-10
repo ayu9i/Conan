@@ -1,838 +1,1103 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conan Hub | Anti-Repeat V4.0 Ultra Platinum Fixed All</title>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root { 
-            --conan-gold: #d4af37; 
-            --glass: rgba(255, 255, 255, 0.06); 
-            --glass-heavy: rgba(15, 15, 15, 0.85);
-            --danger: #ff4d4d; 
-            --success: #2ecc71;
-            --btn-radius: 14px;
-            --bg-color: #050505;
-        }
-        
-        * { box-sizing: border-box; }
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
-        ::-webkit-scrollbar-thumb { background: var(--conan-gold); border-radius: 10px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal 8 Spin Wheels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090a0f;
+      --card-bg: rgba(18, 21, 31, 0.8);
+      --gold-1: #fff0b3;
+      --gold-2: #d4af37;
+      --gold-3: #8c6719;
+      --text-main: #f5f5f7;
+      --text-muted: #9da3b4;
+      --border-gold: rgba(212, 175, 55, 0.32);
+    }
 
-        body { 
-            margin: 0; 
-            font-family: 'Kanit', sans-serif; 
-            background: var(--bg-color); 
-            color: white; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            min-height: 100vh; 
-            padding-bottom: 80px; 
-            overflow-x: hidden;
-            background-image: radial-gradient(circle at 50% 50%, #111 0%, #000 100%);
-        }
-        
-        /* --- UI Customizer Panel --- */
-        #uiPanel { position: fixed; top: 0; left: -320px; width: 290px; height: 100%; background: #0f0f0f; border-right: 3px solid var(--conan-gold); z-index: 1002; transition: 0.4s cubic-bezier(0.1, 0.9, 0.2, 1); padding: 25px; box-sizing: border-box; box-shadow: 5px 0 25px rgba(0,0,0,0.5); }
-        #uiPanel.active { left: 0; }
-        .config-btn { position: fixed; top: 20px; left: 20px; background: var(--conan-gold); width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1001; font-size: 20px; box-shadow: 0 0 15px var(--conan-gold); transition: 0.3s; }
-        .config-btn:hover { transform: rotate(90deg) scale(1.1); }
-        .panel-title { border-bottom: 2px solid #222; padding-bottom: 12px; margin-bottom: 20px; font-weight: 600; color: var(--conan-gold); font-size: 1.2rem; text-transform: uppercase; }
-        .setting-item { margin-bottom: 20px; text-align: left; }
-        .setting-item label { display: block; font-size: 0.85rem; margin-bottom: 8px; opacity: 0.9; font-weight: 300; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* --- UI Styles --- */
-        #updateModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1005; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(15px); }
-        .modal-content { background: #111; border: 2px solid var(--conan-gold); border-radius: 24px; padding: 30px; max-width: 450px; width: 90%; text-align: center; box-shadow: 0 0 30px rgba(214,175,55,0.2); }
-        .update-list { text-align: left; font-size: 0.85rem; background: rgba(255,255,255,0.03); padding: 15px; border-radius: 12px; margin: 20px 0; line-height: 1.6; border: 1px solid #222; }
-        
-        .container { width: 100%; max-width: 520px; padding: 20px 15px; text-align: center; transition: max-width 0.3s; margin-top: 60px; }
-        .btn-group-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-        
-        @media (min-width: 768px) {
-            .container { max-width: 850px; }
-            .premium-card { padding: 40px; }
-            .btn-group-grid { grid-template-columns: repeat(4, 1fr); }
-            .ep-display { font-size: 2.8rem; }
-        }
+    body {
+      min-height: 100vh;
+      font-family: 'Noto Sans Thai', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.14), transparent 40%),
+        radial-gradient(circle at 82% 85%, rgba(120, 82, 255, 0.12), transparent 45%),
+        var(--bg-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 18px;
+    }
 
-        .premium-card { background: var(--glass); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 28px; padding: 25px; backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(0,0,0,0.4); }
-        .result-container { margin: 15px 0; min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.3); border-radius: 16px; border: 1px solid #151515; padding: 20px; }
-        
-        .info-badge { display: inline-block; padding: 6px 16px; background: rgba(212, 175, 55, 0.1); border: 1px solid var(--conan-gold); border-radius: 50px; font-size: 0.85rem; color: var(--conan-gold); margin-bottom: 10px; opacity: 0; transition: 0.3s; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-        .info-badge.show { opacity: 1; }
-        
-        .ep-display { font-size: 2rem; font-weight: 600; color: #fff; opacity: 0; transform: translateY(15px); transition: 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28); }
-        .ep-display span { color: var(--conan-gold); font-size: 1.2rem; display: block; margin-top: 8px; font-weight: 300; line-height: 1.4; }
-        .ep-display.show { opacity: 1; transform: translateY(0); }
-        
-        .btn-main { width: 100%; padding: 14px; font-size: 0.95rem; font-weight: 600; border-radius: var(--btn-radius); border: none; cursor: pointer; transition: 0.2s all; font-family: 'Kanit'; position: relative; overflow: hidden; }
-        .btn-main:active { transform: scale(0.97); }
-        .btn-gold { background: linear-gradient(135deg, var(--conan-gold) 0%, #f1d57a 100%); color: #000; box-shadow: 0 4px 15px rgba(214,175,55,0.3); }
-        .btn-gold:hover { opacity: 0.9; box-shadow: 0 6px 20px rgba(214,175,55,0.5); }
-        .btn-dark { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.1); }
-        .btn-dark:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); }
-        
-        /* Achievement Badge */
-        .rank-container { background: rgba(255,255,255,0.02); border: 1px solid #222; padding: 12px 20px; border-radius: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
-        .rank-title { font-size: 0.85rem; color: #aaa; }
-        .rank-name { font-size: 0.95rem; color: var(--conan-gold); font-weight: 600; }
+    .topbar {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .history-card { margin-top: 25px; text-align: left; background: rgba(0,0,0,0.6); border-radius: 18px; padding: 20px; border: 1px solid #1a1a1a; }
-        .history-title { font-size: 0.9rem; color: var(--conan-gold); margin-bottom: 12px; display: flex; justify-content: space-between; font-weight: 600; }
-        .history-list { max-height: 280px; overflow-y: auto; font-size: 0.85rem; border-radius: 8px; }
-        .history-item { padding: 12px; border-bottom: 1px solid #111; display: flex; align-items: center; justify-content: space-between; transition: 0.2s; cursor: pointer; background: rgba(255,255,255,0.01); margin-bottom: 4px; border-radius: 6px; }
-        .history-item:hover { background: rgba(255,255,255,0.04); }
-        .history-item.checked span:first-child { text-decoration: line-through; opacity: 0.35; color: #888; }
-        .btn-del { color: var(--danger); cursor: pointer; font-size: 1.1rem; margin-left: 12px; transition: 0.2s; }
-        .btn-del:hover { transform: scale(1.2); }
+    .brand-title {
+      font-family: 'Cinzel', 'Noto Sans Thai', serif;
+      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      letter-spacing: 2px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
 
-        .door-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1000; display: flex; }
-        .door { position: absolute; width: 50%; height: 100%; background: #0a0a0a; transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1); border: 2px solid var(--conan-gold); box-shadow: inset 0 0 50px rgba(0,0,0,0.9); }
-        .door-left { left: -50%; border-right: 1px solid var(--conan-gold); } 
-        .door-right { right: -50%; border-left: 1px solid var(--conan-gold); }
-        .door-container.active .door-left { transform: translateX(100%); }
-        .door-container.active .door-right { transform: translateX(-100%); }
-        
-        select { background: #111; color: #fff; border: 1px solid #333; padding: 12px; border-radius: 10px; width: 100%; font-family: 'Kanit'; font-size: 0.9rem; cursor: pointer; outline: none; transition: 0.3s; }
-        select:focus { border-color: var(--conan-gold); box-shadow: 0 0 10px rgba(214,175,55,0.2); }
-        .search-box { background: #111; color: #fff; border: 1px solid #333; padding: 12px; border-radius: 10px; width: 100%; font-family: 'Kanit'; font-size: 0.9rem; outline: none; margin-bottom: 12px; }
-        .search-box:focus { border-color: var(--conan-gold); }
+    .wheel-tabs {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(110px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
 
-        /* --- Inventory Style --- */
-        .inventory-card { margin-top: 20px; text-align: left; background: rgba(212, 175, 55, 0.02); border-radius: 18px; padding: 20px; border: 1px dashed rgba(214, 175, 55, 0.4); }
-        .inventory-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
-        .inventory-title { font-size: 0.9rem; color: var(--conan-gold); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-        .inventory-list { max-height: 350px; overflow-y: auto; font-size: 0.8rem; color: #ccc; margin-top: 15px; display: none; }
-        .inventory-list.active { display: block; }
-        .inv-category { margin-bottom: 15px; border-left: 3px solid var(--conan-gold); padding-left: 12px; background: rgba(255,255,255,0.01); padding-top: 5px; padding-bottom: 5px; }
-        .inv-item { padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,0.02); display: flex; justify-content: space-between; }
-        .inv-item:hover { color: #fff; background: rgba(255,255,255,0.02); }
+    @media (max-width: 960px) {
+      .wheel-tabs {
+        grid-template-columns: repeat(4, minmax(120px, 1fr));
+      }
+    }
 
-        /* --- Chatbot Styles --- */
-        #chatBtn { position: fixed; bottom: 20px; right: 20px; background: var(--conan-gold); width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.6); z-index: 1001; transition: 0.3s; }
-        #chatBtn:hover { transform: scale(1.08); }
-        #chatWindow { position: fixed; bottom: 90px; right: 20px; width: 340px; height: 500px; background: #0d0d0d; border: 1.5px solid var(--conan-gold); border-radius: 20px; display: none; flex-direction: column; overflow: hidden; z-index: 1001; box-shadow: 0 10px 35px rgba(0,0,0,0.8); animation: fadeInUp 0.3s cubic-bezier(0.1, 0.9, 0.2, 1); }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        .chat-header { background: var(--conan-gold); color: #000; padding: 15px; font-weight: 600; text-align: center; font-size: 0.95rem; letter-spacing: 0.5px; }
-        .chat-body { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: 0.85rem; background: #050505; scroll-behavior: smooth; }
-        .msg { padding: 10px 14px; border-radius: 14px; max-width: 82%; line-height: 1.5; word-wrap: break-word; }
-        .bot { background: #161616; align-self: flex-start; border: 1px solid #252525; color: #efefef; }
-        .user { background: var(--conan-gold); color: #000; align-self: flex-end; font-weight: 600; }
-        
-        .rich-menu-container { background: #0f0f0f; border-top: 1.5px solid var(--conan-gold); }
-        .menu-tabs { display: grid; grid-template-columns: 1fr 1fr; }
-        .tab { padding: 12px; text-align: center; font-size: 0.85rem; font-weight: bold; cursor: pointer; color: #888; background: #141414; transition: 0.2s; }
-        .tab.active { background: #0d0d0d; color: var(--conan-gold); border-top: 2px solid var(--conan-gold); }
-        .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px; background: #0d0d0d; max-height: 160px; overflow-y: auto; }
-        .menu-item { background: #181818; padding: 10px 2px; border-radius: 8px; text-align: center; font-size: 0.75rem; cursor: pointer; transition: 0.2s; border: 1px solid #222; color: #bbb; }
-        .menu-item:hover { background: var(--conan-gold); color: black; font-weight: 600; }
+    @media (max-width: 520px) {
+      .wheel-tabs {
+        grid-template-columns: repeat(2, minmax(130px, 1fr));
+      }
+    }
 
-        /* Advanced Options Radio */
-        .advanced-options { display: flex; justify-content: space-around; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 10px; margin-bottom: 12px; border: 1px solid #111; }
-        .adv-item { display: flex; align-items: center; font-size: 0.75rem; color: #aaa; cursor: pointer; }
-        .adv-item input { margin-right: 5px; accent-color: var(--conan-gold); }
+    .tab-btn {
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(18, 21, 31, 0.72);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      overflow: hidden;
+    }
 
-        /* Audio Controls Toggle */
-        .audio-toggle { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 5px; font-size: 0.8rem; border-top: 1px solid #222; opacity: 0.7; }
+    .tab-btn .tab-num {
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      opacity: 0.75;
+    }
 
-        /* Switch UI Elements */
-        .switch { position: relative; display: inline-block; width: 42px; height: 22px; }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #333; transition: .3s; border-radius: 34px; }
-        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
-        input:checked + .slider { background-color: var(--conan-gold); }
-        input:checked + .slider:before { transform: translateX(20px); }
-    </style>
+    .tab-btn .tab-label {
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .tab-btn:hover:not(:disabled) {
+      color: var(--text-main);
+      border-color: rgba(212, 175, 55, 0.35);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .tab-btn.active {
+      color: #161105;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      border-color: var(--gold-1);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .tab-btn.active .tab-num {
+      color: #3d2d08;
+      opacity: 1;
+    }
+
+    .tab-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .app {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    .wheel-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .scene-badge {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-1);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .scene-badge:hover {
+      background: rgba(212, 175, 55, 0.18);
+    }
+
+    .wheel-frame {
+      position: relative;
+      width: min(410px, 84vw);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 12px;
+      background: linear-gradient(145deg, var(--gold-1), var(--gold-2), #4a3509, var(--gold-2));
+      box-shadow:
+        0 0 40px rgba(212, 175, 55, 0.22),
+        0 20px 50px rgba(0, 0, 0, 0.75),
+        inset 0 0 18px rgba(0, 0, 0, 0.6);
+    }
+
+    .wheel-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #10131c;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85);
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      width: 34px;
+      height: 44px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65));
+    }
+
+    .pointer::before {
+      content: "";
+      display: block;
+      width: 0;
+      height: 0;
+      margin: 0 auto;
+      border-left: 17px solid transparent;
+      border-right: 17px solid transparent;
+      border-top: 40px solid var(--gold-1);
+    }
+
+    .spin-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 15;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-1);
+      background: radial-gradient(circle at 30% 30%, #2b2412, #0d0f16 80%);
+      color: var(--gold-1);
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow:
+        0 0 24px rgba(212, 175, 55, 0.45),
+        inset 0 2px 6px rgba(255, 240, 179, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      transform: translate(-50%, -50%) scale(1.06);
+      box-shadow: 0 0 34px rgba(212, 175, 55, 0.7);
+    }
+
+    .spin-btn:active:not(:disabled) {
+      transform: translate(-50%, -50%) scale(0.96);
+    }
+
+    .spin-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .winner-banner {
+      min-height: 56px;
+      width: 100%;
+      max-width: 410px;
+      padding: 12px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(255, 255, 255, 0.03));
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--gold-1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .panel {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 22px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--gold-1);
+    }
+
+    .rename-btn {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-1);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .rename-btn:hover:not(:disabled) {
+      background: rgba(212, 175, 55, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .rename-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .rename-box {
+      display: none;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .rename-box.open {
+      display: flex;
+    }
+
+    .rename-box input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(8, 10, 16, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .btn-small-gold {
+      padding: 9px 13px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #151105;
+      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-small-cancel {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .sound-toggle {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .sound-toggle:hover {
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    .add-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .add-row input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(8, 10, 16, 0.75);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .add-row input:focus {
+      border-color: var(--gold-2);
+    }
+
+    .btn-gold {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #151105;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.2s;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .items-list {
+      list-style: none;
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-right: 4px;
+    }
+
+    .item-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.92rem;
+    }
+
+    .item-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 10px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .del-btn:hover {
+      color: #ff6b6b;
+      background: rgba(255, 107, 107, 0.12);
+    }
+
+    .panel-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.82rem;
+    }
+
+    .reset-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    /* Popup Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 5, 9, 0.72);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-backdrop.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      padding: 34px 26px 28px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.2), transparent 65%),
+        linear-gradient(165deg, #171b28, #0c0e15);
+      border: 1px solid rgba(255, 240, 179, 0.42);
+      box-shadow:
+        0 0 50px rgba(212, 175, 55, 0.24),
+        0 25px 60px rgba(0, 0, 0, 0.85);
+      text-align: center;
+      transform: scale(0.84) translateY(16px);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.show .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-badge {
+      display: inline-block;
+      font-family: 'Cinzel', 'Noto Sans Thai', serif;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .modal-wheel-name {
+      font-size: 0.88rem;
+      color: var(--gold-1);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .modal-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .modal-result {
+      font-size: clamp(1.55rem, 4vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 26px;
+      background: linear-gradient(135deg, #ffffff, var(--gold-1), var(--gold-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      word-break: break-word;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn-ghost {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <h1 class="brand-title">Royal 8 Wheels Atelier</h1>
+    <nav id="wheelTabs" class="wheel-tabs" aria-label="เลือกวงล้อทั้ง 8 หน้า"></nav>
+  </header>
 
-<div class="config-btn" onclick="toggleUIPanel()">⚙️</div>
-<div id="uiPanel">
-    <div class="panel-title">ตั้งค่าแผงนักสืบ</div>
-    <div class="setting-item">
-        <label>ธีมประจำหน่วยงาน</label>
-        <select onchange="updateTheme(this.value)">
-            <option value="#d4af37">Gold (คลาสสิกดั้งเดิม)</option>
-            <option value="#3498db">Blue (สีกรมตำรวจสืบสวน)</option>
-            <option value="#e74c3c">Red (สีองค์กรชุดดำ)</option>
-            <option value="#2ecc71">Green (เข็มยาสลบ)</option>
-            <option value="#9b59b6">Purple (พลังจิตเซระ)</option>
-        </select>
-    </div>
-    <div class="setting-item" style="display:flex; justify-content: space-between; align-items: center;">
-        <label>เปิดใช้งานผู้ช่วย AI</label>
-        <label class="switch">
-            <input type="checkbox" checked onchange="toggleBotUI(this.checked)">
-            <span class="slider"></span>
-        </label>
-    </div>
-    <div class="setting-item" style="display:flex; justify-content: space-between; align-items: center;">
-        <label>เอฟเฟกต์เสียง (Audio Synth)</label>
-        <label class="switch">
-            <input type="checkbox" id="soundToggle" checked>
-            <span class="slider"></span>
-        </label>
-    </div>
-    <div class="setting-item">
-        <label>ความโค้งมนของปุ่มควบคุม</label>
-        <input type="range" min="0" max="25" value="14" style="width:100%; accent-color:var(--conan-gold);" oninput="updateRadius(this.value)">
-    </div>
-    <button class="btn-main btn-gold" onclick="toggleUIPanel()" style="margin-top:30px;">บันทึกข้อมูลและปิด</button>
-</div>
+  <main class="app">
+    <div class="wheel-stage">
+      <div id="sceneBadge" class="scene-badge" title="ดับเบิลคลิกเพื่อเปลี่ยนชื่อหมวด">วงล้อที่ 1 • มื้ออาหาร</div>
 
-<div id="updateModal">
-    <div class="modal-content">
-        <h3 style="color:var(--conan-gold); margin-top:0;">📢 CONAN HUB V4.0 Ultra Platinum</h3>
-        <div class="update-list">
-            • <b>Mega Expansion Database:</b> เพิ่มคลังข้อมูลรวมกว่า 1,500 บรรทัด ครอบคลุมรายซีซั่น 1-22 ครบถ้วน!<br>
-            • <b>Audio Synth Effect:</b> ระบบจำลองเสียงแจ้งเตือนแบบยิงคลื่นเสียงผ่านเบราว์เซอร์ไม่ต้องโหลดไฟล์<br>
-            • <b>Advanced Type Filters:</b> กรองตอนสุ่มตามฟิลเตอร์ประเภทคดีได้แล้ว<br>
-            • <b>Detective Achievements:</b> ระบบสะสมการดูเพื่อเลื่อนยศตำแหน่งนักสืบระดับโลก
+      <div class="wheel-frame">
+        <div class="pointer" aria-hidden="true"></div>
+        <div class="wheel-inner">
+          <canvas id="wheelCanvas" width="800" height="800"></canvas>
+          <button id="spinBtn" class="spin-btn" type="button">หมุนเลย</button>
         </div>
-        <button class="btn-main btn-gold" onclick="closeModal()">เริ่มไขคดีกันเลย!</button>
-    </div>
-</div>
+      </div>
 
-<div class="door-container" id="doorSystem"><div class="door door-left"></div><div class="door door-right"></div></div>
-
-<div class="container">
-    <h1 id="mainTitle" style="letter-spacing: 4px; margin-bottom:5px; text-shadow: 0 0 15px rgba(214,175,55,0.4);">CONAN HUB</h1>
-    <p style="font-size:0.8rem; color:#666; margin-top:0; margin-bottom:25px; letter-spacing: 1px;">ANTI-REPEAT CASE RANDOMIZER SYSTEM</p>
-    
-    <div class="rank-container">
-        <span class="rank-title">ยศนักสืบของคุณ:</span>
-        <span class="rank-name" id="rankDisplay">นักสืบฝึกหัดโคนัน</span>
+      <div id="winnerBanner" class="winner-banner">
+        กดปุ่ม "หมุนเลย" เพื่อลุ้นผลลัพธ์ ✨
+      </div>
     </div>
 
-    <div class="premium-card" id="mainCard">
-        <div id="badge" class="info-badge">สแตนด์บายสืบคดี...</div>
-        <div class="result-container">
-            <h2 id="epDisplay" class="ep-display">กดปุ่มด้านล่างเพื่อเริ่มสุ่มคดีตามหาความจริง!</h2>
+    <aside class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <span id="panelTitle" class="panel-title">รายการของวงล้อที่ 1</span>
+          <button id="renameBtn" class="rename-btn" type="button">✏️ เปลี่ยนชื่อหมวด</button>
         </div>
-        
-        <!-- Advanced Filter Row -->
-        <div class="advanced-options">
-            <label class="adv-item"><input type="radio" name="caseFilter" value="all" checked> ทั้งหมด</label>
-            <label class="adv-item"><input type="radio" name="caseFilter" value="kill"> คดีฆาตกรรม</label>
-            <label class="adv-item"><input type="radio" name="caseFilter" value="steal"> คดีโจรกรรม/ปริศนา</label>
-            <label class="adv-item"><input type="radio" name="caseFilter" value="romance"> เน้นความรัก/โรแมนติก</label>
-        </div>
-        
-        <div class="btn-group-grid">
-            <button class="btn-main btn-gold" style="grid-column: span 2;" onclick="spinEverything()">สุ่มรวมทุกอย่าง (All In)</button>
-            <button class="btn-main btn-dark" style="grid-column: span 2;" onclick="spinSeries()">สุ่มทีวีซีรีส์ (TV Series)</button>
-        </div>
+        <button id="soundToggle" class="sound-toggle" type="button">🔊 เสียง: เปิด</button>
+      </div>
 
-        <div class="btn-group-grid">
-            <button class="btn-main btn-dark" onclick="spinMovie()">เดอะมูฟวี่ (1-28)</button>
-            <button class="btn-main btn-dark" onclick="spinLupin()">พิเศษ ปะทะลูแปง</button>
-        </div>
+      <form id="renameBox" class="rename-box">
+        <input id="renameInput" type="text" placeholder="ตั้งชื่อหมวดใหม่..." maxlength="28" autocomplete="off" />
+        <button class="btn-small-gold" type="submit">บันทึก</button>
+        <button id="cancelRenameBtn" class="btn-small-cancel" type="button">ยกเลิก</button>
+      </form>
 
-        <div class="btn-group-grid">
-            <div style="grid-column: span 2;">
-                <select id="charSelect">
-                    <option value="black_org">💀 องค์กรชุดดำ (Black Organization)</option>
-                    <option value="kid">🎩 จอมโจรคิด (Phantom Thief Kid)</option>
-                    <option value="ai">🧪 ไฮบาระ ไอ (Haibara Ai)</option>
-                    <option value="amuro">☕ อามุโร่ โทโอรุ (Bourbon)</option>
-                    <option value="akai">🔫 อากาอิ ชูอิจิ (Rye)</option>
-                    <option value="detective_boys">🔍 ขบวนการนักสืบเยาวชน</option>
-                    <option value="shinichi">⚽ คุโด้ ชินอิจิ (Kudo Shinichi)</option>
-                    <option value="makoto">🥋 เคียวโกกุ มาโคโตะ (นักสู้ไร้พ่าย)</option>
-                    <option value="heiji">🏍️ ฮัตโตริ เฮย์จิ (นักสืบตะวันตก)</option>
-                    <option value="fbi">🚓 หน่วยตำรวจลับ FBI / CIA</option>
-                </select>
-            </div>
-            <button class="btn-main" style="background:none; border:1px solid var(--conan-gold); color:white; grid-column: span 2;" onclick="spinChar()">สุ่มคดีตามตัวละคร</button>
-        </div>
+      <form id="addForm" class="add-row">
+        <input id="itemInput" type="text" placeholder="พิมพ์ตัวเลือกใหม่..." maxlength="40" autocomplete="off" />
+        <button class="btn-gold" type="submit">เพิ่ม</button>
+      </form>
 
-        <div class="history-card">
-            <div class="history-title">ประวัติการสืบสวน (ระบบล็อกไม่ให้สุ่มซ้ำ) <span onclick="clearAllHistory()" style="cursor:pointer; opacity:0.6; font-weight:normal;">[ล้างประวัติทั้งหมด]</span></div>
-            <div id="historyList" class="history-list"></div>
-        </div>
+      <ul id="itemsList" class="items-list"></ul>
 
-        <div class="inventory-card">
-            <div class="inventory-header" onclick="toggleInventory()">
-                <div class="inventory-title">📂 คลังสารบบคดีโคนันทั้งหมด (ความยาวบิ๊กเบิ้ม)</div>
-                <div id="invArrow">▼</div>
-            </div>
-            <div id="inventoryContainer" class="inventory-list">
-                <input type="text" id="invSearch" class="search-box" placeholder="🔎 พิมพ์คำค้นหา เช่น ชื่อตอน, ซีซั่น, มูฟวี่..." oninput="filterInventory()">
-                <div id="inventoryList"></div>
-            </div>
-        </div>
+      <div class="panel-footer">
+        <span id="countLabel">0 รายการ</span>
+        <button id="resetBtn" class="reset-btn" type="button">คืนค่าเริ่มต้น</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Result Popup Modal -->
+  <div id="resultModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalResultText">
+    <div class="modal-card">
+      <div class="modal-badge">Selected Result</div>
+      <div id="modalWheelName" class="modal-wheel-name">-</div>
+      <p class="modal-subtitle">ผลลัพธ์ที่สุ่มได้คือ</p>
+      <div id="modalResultText" class="modal-result">-</div>
+      <div class="modal-actions">
+        <button id="closeModalBtn" class="btn-ghost" type="button">ปิดหน้าต่าง</button>
+        <button id="spinAgainBtn" class="btn-gold" type="button">หมุนอีกรอบ</button>
+      </div>
     </div>
-</div>
+  </div>
 
-<div id="chatBtn" onclick="toggleChat()">🔍</div>
-<div id="chatWindow">
-    <div class="chat-header">ผู้ช่วยวิเคราะห์ข้อมูลคดีสืบสวน V4.0</div>
-    <div class="chat-body" id="chatBody">
-        <div class="msg bot">สวัสดีค่ะคุณนักสืบ ยินดีต้อนรับเข้าสู่ระบบวิเคราะห์ตอนอัปเดตใหม่ V4.0 แน่นปึ้กทุกฟังก์ชัน มีเรื่องอะไรสงสัยเกี่ยวกับคดีสอบถามข้อมูลได้ทันทีเลยนะ!</div>
-    </div>
-    <div class="rich-menu-container">
-        <div class="menu-tabs">
-            <div class="tab active" id="tabMain" onclick="switchTab('main')">ระบบไขคดี</div>
-            <div class="tab" id="tabPromo" onclick="switchTab('promo')">วิเคราะห์เนื้อเรื่องหลัก</div>
-        </div>
-        <div id="gridMain" class="menu-grid">
-            <div class="menu-item" onclick="botReply('สุ่มยังไง')">คู่มือการสุ่ม</div>
-            <div class="menu-item" onclick="botReply('ล้างประวัติ')">วิธีล้างสมอง</div>
-            <div class="menu-item" onclick="botReply('ตอนแนะนำ')">ตอนระดับ Masterpiece</div>
-            <div class="menu-item" onclick="botReply('มูฟวี่ล่าสุด')">ภาพยนตร์ล่าสุด</div>
-            <div class="menu-item" onclick="botReply('ใครคือบอส')">เจาะลึกตัวจริงบอส</div>
-            <div class="menu-item" onclick="botReply('ชินอิจิรัน')">ความรักชินรัน</div>
-        </div>
-        <div id="gridPromo" class="menu-grid" style="display:none;">
-            <div class="menu-item" onclick="botReply('รันรู้ความจริงยัง')">รันรู้ความจริงหรือยัง</div>
-            <div class="menu-item" onclick="botReply('เซระคือใคร')">เจาะลึกตระกูลเซระ</div>
-            <div class="menu-item" onclick="botReply('เบลม็อทใจดีไหม')">เบลม็อทมิตรหรือศัตรู</div>
-            <div class="menu-item" onclick="botReply('อากาอิขิตไหม')">แผนซ่อนตายอากาอิ</div>
-            <div class="menu-item" onclick="botReply('ไฮบาระชอบโคนัน?')">ความรู้สึกของไอจัง</div>
-            <div class="menu-item" onclick="botReply('ความหมายของคำว่าชินอิจิ')">ถอดรหัสชื่อชินอิจิ</div>
-            <div class="menu-item" onclick="botReply('ดร.อากาสะคือบอส?')">ข่าวลือด็อกเตอร์อากาสะ</div>
-            <div class="menu-item" onclick="botReply('ทำไมโคนันไม่โต')">ทฤษฎีเวลาหยุดเดิน</div>
-            <div class="menu-item" onclick="botReply('เบอร์เบินคือใคร')">ข้อมูลลับของเบอร์เบิน</div>
-            <div class="menu-item" onclick="botReply('ฮัตโตริสารภาพรักยัง')">เฮย์จิสารภาพรักสำเร็จไหม</div>
-            <div class="menu-item" onclick="botReply('รัมคือใคร')">ตัวจริงของเบอร์ 2 RUM</div>
-            <div class="menu-item" onclick="botReply('ยาแก้พิษชั่วคราว')">วิเคราะห์โครงสร้าง APTX</div>
-            <div class="menu-item" onclick="botReply('ฟุรุยะเรย์อายุ')">ประวัติส่วนตัวอามุโร่</div>
-            <div class="menu-item" onclick="botReply('โคนันจบเมื่อไหร่')">วิเคราะห์สัญญาณตอนจบ</div>
-        </div>
-    </div>
-</div>
-
-<script>
-    // ==========================================
-    // --- [ HUGE COMPREHENSIVE DATA SECTION ] ---
-    // ==========================================
-    
-    const movieNames = [
-        "คดีปริศนาระเบิดระฟ้า", "คดีฆาตกรรมไพ่ปริศนา", "ปริศนาพ่อมดคนสุดท้ายแห่งศตวรรษ", "คดีฆาตกรรมนัยน์ตาปริศนา", 
-        "คดีปริศนาเส้นตายสู่สวรรค์", "ปริศนาบนถนนสายมรณะ", "คดีฆาตกรรมแห่งเมืองปริศนา", "มนตราแห่งรัตติกาลสีเงิน", 
-        "ยุทธการเหนือห้วงทะเลลึก", "บทเพลงมรณะแด่เหล่านักสืบ", "ปริศนามหาขุมทรัพย์โจรสลัด", "บทเพลงแห่งความตาย", 
-        "ปริศนานักฆ่าทรยศ", "ปริศนามรณะเหนือน่านฟ้า", "15 นาทีเฉียดตายไขปริศนามรณะ", "ภาคระทึกขวัญยุทธจักรลูกหนัง", 
-        "ฝ่าวิกฤติเรือรบมรณะ", "ปริศนากระสุนมรณะ", "ปริศนาทานตะวันมรณะ", "ปริศนาเงามรณะตัวสำรอง", 
-        "ปริศนาเพลงกลอนซ่อนรัก", "ปฏิบัติการสายลับศูนย์", "ศึกชิงอัญมณีสีคราม", "กระสุนสีเพลิง", 
-        "เจ้าสาวฮาโลวีน", "มฤตยูใต้น้ำทมิฬ", "ปริศนาปราการห้าแฉก", "ปริศนาภาพติดตามรณะ"
+  <script>
+    const WHEELS_CONFIG = [
+      {
+        name: "มื้ออาหาร",
+        palette: ["#1b2236", "#2d2110", "#162a2c", "#271933", "#2b1820", "#1a291e"],
+        defaults: ["ชาบูหม่าล่า", "ซูชิพรีเมียม", "กะเพราไข่ดาว", "สเต็กเนื้อ", "ก๋วยเตี๋ยวต้มยำ", "ข้าวหน้าเป็ด"]
+      },
+      {
+        name: "เครื่องดื่ม",
+        palette: ["#251c10", "#16262e", "#2b1622", "#1c2a1b", "#241b33", "#2b2312"],
+        defaults: ["กาแฟดริป", "มัทฉะลาเต้", "ชาไทยเย็น", "โกโก้เข้มข้น", "อเมริกาโน่ส้ม", "โซดาบ๊วย"]
+      },
+      {
+        name: "เที่ยว & พักผ่อน",
+        palette: ["#142730", "#291e11", "#1d1830", "#162c22", "#2e171f", "#242212"],
+        defaults: ["เที่ยวทะเล", "ขึ้นดอยรับลม", "นอนดูหนังยาวๆ", "คาเฟ่มินิมอล", "เดินห้างชิลๆ", "นวดผ่อนคลาย"]
+      },
+      {
+        name: "เกม & กิจกรรม",
+        palette: ["#241633", "#15282c", "#2c1b12", "#1a2b1c", "#2d1624", "#1b2036"],
+        defaults: ["เล่นเกมยาว 1 ชม.", "ฟังเพลงชิลๆ", "วาดรูป / แต่งภาพ", "ดูอนิเมะตอนใหม่", "จัดโต๊ะคอมใหม่", "อ่านหนังสือ"]
+      },
+      {
+        name: "โชคลาภ & รางวัล",
+        palette: ["#30220e", "#1c172e", "#132924", "#2c151d", "#182436", "#2b2511"],
+        defaults: ["รางวัลใหญ่ ✨", "ได้สิทธิ์เลือกก่อน", "งดงานบ้าน 1 วัน", "ขนมฟรี 1 อย่าง", "ลุ้นรอบถัดไป", "โบนัสพิเศษ"]
+      },
+      {
+        name: "สุขภาพ & ฟิตเนส",
+        palette: ["#142b24", "#292012", "#192234", "#2a1722", "#1e2c18", "#2d1c13"],
+        defaults: ["ยืดเส้น 15 นาที", "เดินเล่น 3,000 ก้าว", "ดื่มน้ำเพิ่ม 2 แก้ว", "นอนไวคืนนี้", "วอร์มอัพเบาๆ", "พักสายตา 20 นาที"]
+      },
+      {
+        name: "งาน & โฟกัส",
+        palette: ["#192136", "#2c2011", "#15292a", "#261832", "#2b181f", "#1b281c"],
+        defaults: ["เคลียร์งานด่วน 1 อย่าง", "ทบทวนโน้ต 20 นาที", "พักเบรก 10 นาที", "จัดไฟล์ให้เป็นระเบียบ", "ทำโจทย์ฝึก 1 ข้อ", "วางแผนพรุ่งนี้"]
+      },
+      {
+        name: "สุ่มเลข / ท้าทาย",
+        palette: ["#2c181d", "#172536", "#2b2111", "#162b25", "#241733", "#292412"],
+        defaults: ["เลข 07", "เลข 13", "เลข 24", "เลข 42", "เลข 77", "เลข 88"]
+      }
     ];
 
-    // ขยายฐานข้อมูลซีซั่นทีวีอย่างละเอียดเพื่อสร้างคลังเก็บเนื้อหาระดับมหึมา
-    const tvSeriesDatabase = [
-        // ซีซั่น 1
-        { id: "S1-001", name: "ซีซั่น 1 ตอนที่ 1: คดีฆาตกรรมบนรถไฟเหาะ", type: "kill" },
-        { id: "S1-002", name: "ซีซั่น 1 ตอนที่ 2: คดีลักพาตัวลูกสาวประธานบริษัท", type: "steal" },
-        { id: "S1-003", name: "ซีซั่น 1 ตอนที่ 3: คดีฆาตกรรมในห้องปิดตายของดาราฮิต", type: "kill" },
-        { id: "S1-004", name: "ซีซั่น 1 ตอนที่ 4: คดีรหัสลับลายแทงขุมทรัพย์", type: "steal" },
-        { id: "S1-005", name: "ซีซั่น 1 ตอนที่ 5: คดีระเบิดบนรถไฟชินคันเซ็น", type: "steal" },
-        { id: "S1-006", name: "ซีซั่น 1 ตอนที่ 6: คดีฆาตกรรมวันวาเลนไทน์", type: "kill" },
-        { id: "S1-007", name: "ซีซั่น 1 ตอนที่ 7: คดีข่มขู่ของขวัญรายเดือน", type: "steal" },
-        { id: "S1-008", name: "ซีซั่น 1 ตอนที่ 8: คดีฆาตกรรมเจ้าของพิพิธภัณฑ์ศิลปะ", type: "kill" },
-        { id: "S1-009", name: "ซีซั่น 1 ตอนที่ 9: คดีฆาตกรรมในงานเลี้ยงรุ่นของโคโกโร่", type: "kill" },
-        { id: "S1-010", name: "ซีซั่น 1 ตอนที่ 10: คดีแบล็กเมล์นักฟุตบอลอาชีพ", type: "romance" },
-        { id: "S1-011", name: "ซีซั่น 1 ตอนที่ 11: คดีฆาตกรรมเปียโนโซนาต้าแสงจันทร์", type: "kill" },
-        { id: "S1-012", name: "ซีซั่น 1 ตอนที่ 12: คดีลักพาตัวอายูมิจัง", type: "steal" },
-        { id: "S1-013", name: "ซีซั่น 1 ตอนที่ 13: คดีฆาตกรรมแปลกประหลาดตามหาพ่อ", type: "kill" },
-        { id: "S1-014", name: "ซีซั่น 1 ตอนที่ 14: คดีข้อความขู่ฆ่าสไนเปอร์ปริศนา", type: "steal" },
-        { id: "S1-015", name: "ซีซั่น 1 ตอนที่ 15: คดีฆาตกรรมศพที่หายไป", type: "kill" },
-        // ซีซั่น 2
-        { id: "S2-052", name: "ซีซั่น 2 ตอนที่ 52: คดีฆาตกรรมคิริเต็งกู", type: "kill" },
-        { id: "S2-054", name: "ซีซั่น 2 ตอนที่ 54: คดีฆาตกรรมบริษัทเกมบริษัทไอที", type: "steal" },
-        { id: "S2-060", name: "ซีซั่น 2 ตอนที่ 60: คดีฆาตกรรมภาพวาดเสื่อมสภาพ", type: "kill" },
-        { id: "S2-076", name: "ซีซั่น 2 ตอนที่ 76: คุโด้ ชินอิจิ ปะทะ จอมโจรคิด", type: "steal" },
-        { id: "S2-077", name: "ซีซั่น 2 ตอนที่ 77: คดีฆาตกรรมต่อเนื่องในบ้านตระกูลดัง", type: "kill" },
-        // ซีซั่น 3
-        { id: "S3-118", name: "ซีซั่น 3 ตอนที่ 118: คดีฆาตกรรมต่อเนื่องแห่งนานิวะ", type: "kill" },
-        { id: "S3-129", name: "ซีซั่น 3 ตอนที่ 129: ผู้หญิงที่มาจากองค์กรชุดดำและคดีฆาตกรรมศาสตราจารย์", type: "kill" },
-        { id: "S3-132", name: "ซีซั่น 3 ตอนที่ 132: คดีคนร้ายเวทมนตร์ในห้องปิดตาย", type: "steal" },
-        // ซีซั่น 4
-        { id: "S4-162", name: "ซีซั่น 4 ตอนที่ 162: คดีห้องปิดตายลอยฟ้า คดีแรกของคุโด้ ชินอิจิ", type: "kill" },
-        { id: "S4-174", name: "ซีซั่น 4 ตอนที่ 174: แผนฆ่าปีศาจแห่งเซนต์มาเรีย", type: "kill" },
-        { id: "S4-176", name: "ซีซั่น 4 ตอนที่ 176: การเผชิญหน้าอีกครั้งกับองค์กรชุดดำ", type: "steal" },
-        // ซีซั่น 5
-        { id: "S5-190", name: "ซีซั่น 5 ตอนที่ 190: การฟื้นคืนชีพที่เดิมพันด้วยชีวิต (อัศวินชุดดำ)", type: "romance" },
-        { id: "S5-191", name: "ซีซั่น 5 ตอนที่ 191: การฟื้นคืนชีพที่เดิมพันด้วยชีวิต (ชินอิจิที่กลับมา)", type: "romance" },
-        { id: "S5-219", name: "ซีซั่น 5 ตอนที่ 219: รวมพลนักสืบครั้งใหญ่ คุโด้ ชินอิจิ ปะทะ จอมโจรคิด", type: "steal" },
-        // ซีซั่น 6
-        { id: "S6-222", name: "ซีซั่น 6 ตอนที่ 222: และแล้วนางเงือกก็หายไป (ภาคสืบสวน)", type: "kill" },
-        { id: "S6-223", name: "ซีซั่น 6 ตอนที่ 223: และแล้วนางเงือกก็หายไป (ภาคไขปริศนา)", type: "romance" },
-        { id: "S6-230", name: "ซีซั่น 6 ตอนที่ 230: ผู้โดยสารลึกลับ (ภาคแรก)", type: "steal" },
-        { id: "S6-258", name: "ซีซั่น 6 ตอนที่ 258: ความจริงของวันไวท์เดย์", type: "romance" },
-        // ซีซั่น 7
-        { id: "S7-286", name: "ซีซั่น 7 ตอนที่ 286: คุโด้ ชินอิจิกับคดีที่นิวยอร์ก (ภาคคดี)", type: "kill" },
-        { id: "S7-287", name: "ซีซั่น 7 ตอนที่ 287: คุโด้ ชินอิจิกับคดีที่นิวยอร์ก (ภาคสืบสวน)", type: "steal" },
-        { id: "S7-304", name: "ซีซั่น 7 ตอนที่ 304: ตัวประกันกรมตำรวจ 12 ล้านคน", type: "kill" },
-        // ซีซั่น 8
-        { id: "S8-345", name: "ซีซั่น 8 ตอนที่ 345: ปะทะสีดำตรงๆ เผชิญหน้าสองคดีในคืนเดือนหงาย", type: "kill" },
-        { id: "S8-356", name: "ซีซั่น 8 ตอนที่ 356: จอมโจรคิดกับการเดินกลางเวหา", type: "steal" },
-        // ซีซั่น 9
-        { id: "S9-385", name: "ซีซั่น 9 ตอนที่ 385: ความไม่ลงรอยของสตราดิวาเรียส", type: "kill" },
-        { id: "S9-400", name: "ซีซั่น 9 ตอนที่ 400: ข้อสงสัยของรันที่มีต่อโคนัน", type: "romance" },
-        // ซีซั่น 10
-        { id: "S10-425", name: "ซีซั่น 10 ตอนที่ 425: แบล็กอิมแพ็ค วินาทีที่เอื้อมไปถึงมือองค์กร", type: "kill" },
-        { id: "S10-449", name: "ซีซั่น 10 ตอนที่ 449: เส้นทางคมนาคมแห่งความรักของตำรวจนครบาล", type: "romance" },
-        // ซีซั่น 11
-        { id: "S11-491", name: "ซีซั่น 11 ตอนที่ 491: ดำปะทะแดงเดือด (จุดเริ่มต้น)", type: "steal" },
-        { id: "S11-492", name: "ซีซั่น 11 ตอนที่ 492: ดำปะทะแดงเดือด (สายเลือดเดียวกัน)", type: "steal" },
-        { id: "S11-500", name: "ซีซั่น 11 ตอนที่ 500: ดำปะทะแดงเดือด (ฟื้นคืนชีพ)", type: "kill" },
-        { id: "S11-504", name: "ซีซั่น 11 ตอนที่ 504: ดำปะทะแดงเดือด (ขิตในสนามรบ)", type: "kill" },
-        // ซีซั่น 12
-        { id: "S12-516", name: "ซีซั่น 12 ตอนที่ 516: ฟูรินคาซัน นักรบเกราะเหล็กในเขาวงกต", type: "kill" },
-        { id: "S12-521", name: "ซีซั่น 12 ตอนที่ 521: ฆาตกรคือ คุโด้ ชินอิจิ", type: "kill" },
-        { id: "S12-522", name: "ซีซั่น 12 ตอนที่ 522: ใบหน้าที่แท้จริงของชินอิจิและน้ำตาของรัน", type: "romance" },
-        // ซีซั่น 13
-        { id: "S13-568", name: "ซีซั่น 13 ตอนที่ 568: นกสีขาวของสารวัตรชิราโทริ", type: "romance" },
-        { id: "S13-616", name: "ซีซั่น 13 ตอนที่ 616: คัมภีร์ของโฮล์มส์ (ศิษย์เอกของลอนดอน)", type: "romance" },
-        { id: "S13-621", name: "ซีซั่น 13 ตอนที่ 621: คัมภีร์ของโฮล์มส์ (ซาตานในปราสาทแก้ว)", type: "romance" },
-        // ซีซั่น 14
-        { id: "S14-651", name: "ซีซั่น 14 ตอนที่ 651: คุโด้ ชินอิจิ ปะทะ ฮัตโตริ เฮย์จิ ศึกดวลนักสืบตะวันออกตะวันตก", type: "steal" },
-        { id: "S14-667", name: "ซีซั่น 14 ตอนที่ 667: สตูดิโอแต่งงานที่เสี่ยงอันตราย", type: "kill" },
-        // ซีซั่น 15
-        { id: "S15-701", name: "ซีซั่น 15 ตอนที่ 701: รถด่วนทมิฬ Mystery Train (ออกเดินทาง)", type: "steal" },
-        { id: "S15-704", name: "ซีซั่น 15 ตอนที่ 704: รถด่วนทมิฬ Mystery Train (อุโมงค์ควัน)", type: "kill" },
-        // ซีซั่น 16
-        { id: "S16-751", name: "ซีซั่น 16 ตอนที่ 751: คดีเบลม็อทตามหาความจริงแมวกวัก", type: "steal" },
-        { id: "S16-779", name: "ซีซั่น 16 ตอนที่ 779: อารัมภบทสีแดงทมิฬ", type: "steal" },
-        // ซีซั่น 17
-        { id: "S17-781", name: "ซีซั่น 17 ตอนที่ 781: ทางแยกสีแดงแห่งโชคชะตา", type: "steal" },
-        { id: "S17-783", name: "ซีซั่น 17 ตอนที่ 783: ความจริงของสีแดง (ความลับโอกิยะ สึบารุ)", type: "steal" },
-        // ซีซั่น 18
-        { id: "S18-843", name: "ซีซั่น 18 ตอนที่ 843: จุดเปลี่ยนของแก๊งนักสืบเยาวชน", type: "steal" },
-        { id: "S18-864", name: "ซีซั่น 18 ตอนที่ 864: คดีฆาตกรรมชายผู้อ่อนไหว", type: "kill" },
-        // ซีซั่น 19
-        { id: "S19-915", name: "ซีซั่น 19 ตอนที่ 915: ความทรงจำของจอมโจรคิดกับกล่องกลไก", type: "steal" },
-        { id: "S19-927", name: "ซีซั่น 19 ตอนที่ 927: ทัศนศึกษาสีแดง (ภาคปะทะรัก)", type: "romance" },
-        { id: "S19-928", name: "ซีซั่น 19 ตอนที่ 928: ทัศนศึกษาสีแดง (ภาคไขปริศนารักสมหวัง)", type: "romance" },
-        // ซีซั่น 20
-        { id: "S20-941", name: "ซีซั่น 20 ตอนที่ 941: คดีตามหา Maria-chan", type: "steal" },
-        { id: "S20-1000", name: "ซีซั่น 20 ตอนที่ 1000: คดีฆาตกรรมเปียโนโซนาต้าแสงจันทร์ (Remake Special)", type: "kill" },
-        // ซีซั่น 21
-        { id: "S21-1053", name: "ซีซั่น 21 ตอนที่ 1053: แผนอุบายของรัมร้านซูชิ", type: "steal" },
-        { id: "S21-1061", name: "ซีซั่น 21 ตอนที่ 1061: คดีฆาตกรรมเอฟบีไอตกที่นั่งลำบาก", type: "kill" },
-        // ซีซั่น 22
-        { id: "S22-1100", name: "ซีซั่น 22 ตอนที่ 1100: ปริศนาขบวนรถไฟซ่อนลายบอส", type: "steal" },
-        { id: "S22-1125", name: "ซีซั่น 22 ตอนที่ 1125: ความจริงสายตาของอามุโร่ปะทะเหล้ารัม", type: "steal" }
-    ];
+    const wheelsState = WHEELS_CONFIG.map((cfg) => ({
+      name: cfg.name,
+      defaultName: cfg.name,
+      palette: cfg.palette,
+      defaults: [...cfg.defaults],
+      items: [...cfg.defaults],
+      angle: 0,
+      lastResult: 'กดปุ่ม "หมุนเลย" เพื่อลุ้นผลลัพธ์ ✨'
+    }));
 
-    const charData = { 
-        black_org: [
-            "ซีซั่น 1 ตอนที่ 1 (จุดเริ่มต้นของยินและวอดก้า)", "ซีซั่น 2 ตอนที่ 56 (คดีฆาตกรรมบริษัทเกม เทคีล่าขิต)", "ซีซั่น 3 ตอนที่ 136 (เชอร์รี่หนีออกจากองค์กร)",
-            "ซีซั่น 4 ตอนที่ 181-182 (การเผชิญหน้าอีกครั้งกับปิสโก้)", "ซีซั่น 5 ตอนที่ 190-192 (เบลม็อทเริ่มคืบคลาน)", "ซีซั่น 6 ตอนที่ 249-250 (ความลึกลับของไดอารี่ที่ปิดตาย)",
-            "ซีซั่น 8 ตอนที่ 334-336 (ติดต่อกับองค์กรชุดดำและดวลสมอง)", "ซีซั่น 9 ตอนที่ 371-375 (แผนลวงคำให้การปะทะองค์กรชุดดำ)", "ซีซั่น 11 ตอนที่ 459-463 (ดำปะทะแดงเดือด ชูอิจิแกล้งขิต)",
-            "ซีซั่น 15 ตอนที่ 753-756 (รถด่วนทมิฬล้อมจับเบอร์เบิน)", "ซีซั่น 17 ตอนที่ 832-836 (เฉลยความจริงของสีแดง)", "ซีซั่น 20 ตอนที่ 1011-1014 (เป้าหมายทมิฬคือกรมตำรวจ)",
-            "ซีซั่น 21 ตอนที่ 1131 (เงาร่างจุดเริ่มต้นของบอสรอง รัม)"
-        ],
-        kid: [
-            "ซีซั่น 2 ตอนที่ 78-79 (โคนันปะทะจอมโจรคิดบนดาดฟ้าเรือ)", "ซีซั่น 3 ตอนที่ 142-144 (จอมโจรคิดกับพจนานุกรมภาพและไข่ฟาแบร์เช่)", "ซีซั่น 5 ตอนที่ 235-238 (คฤหาสน์สนธยากับรวมพลนักสืบ)",
-            "ซีซั่น 8 ตอนที่ 386-387 (มหัศจรรย์เดินกลางเวหาของจอมโจรคิด)", "ซีซั่น 10 ตอนที่ 512-513 (จอมโจรคิดกับสี่ภาพเขียนเคลื่อนไหวชื่อดัง)",
-            "ซีซั่น 12 ตอนที่ 562-563 (จอมโจรคิดปะทะตู้เซฟกลไกทานูกิที่แข็งแกร่งที่สุด)", "ซีซั่น 14 ตอนที่ 678 (จอมโจรคิดกับคราบสายตาฝังรอยบนอัญมณีสีแดง)",
-            "ซีซั่น 16 ตอนที่ 776-777 (จอมโจรคิดปะทะมนุษย์เหล็กหมัดพิฆาต เคียวโกกุ มาโคโตะ)"
-        ],
-        ai: [
-            "ซีซั่น 3 ตอนที่ 136 (รหัสลับผู้หญิงที่มาจากองค์กรชุดดำ)", "ซีซั่น 4 ตอนที่ 148 (วิกฤติเสี่ยงชีวิตของไฮบาระ ไอ)", "ซีซั่น 4 ตอนที่ 166-167 (ความลับถอดรหัสของห้องทดลองสายเคมี)",
-            "ซีซั่น 6 ตอนที่ 265 (คดีเจตนาร้ายมุ่งตรงต่อไฮบาระ)", "ซีซั่น 7 ตอนที่ 311 (ขบวนพาเหรดข่มขู่ของความแค้นคนดูบอล)", "ซีซั่น 13 ตอนที่ 648 (ความลับชวนซึ้งในตู้เสื้อผ้าของไอจัง)",
-            "ซีซั่น 18 ตอนที่ 899 (ไฮบาระ ไอ กับสายสัมพันธ์ในแก๊งนักสืบเยาวชน)", "ซีซั่น 19 ตอนที่ 979 (ปริศนาวิกฤติการหายตัวไปอย่างลึกลับของไฮบาระ)"
-        ],
-        amuro: [
-            "ซีซั่น 15 ตอนที่ 719-720 (คาเฟ่ปัวโรต์และพิธีวิวาห์ที่เสี่ยงอันตราย)", "ซีซั่น 15 ตอนที่ 733 (อามุโร่ที่ถูกล้อมกรอบคดีฆ่าคนในห้องส่ง)", "ซีซั่น 16 ตอนที่ 751 (เงาปริศนาที่ย่องเข้าหาความลับยอดนักสืบ)",
-            "ซีซั่น 17 ตอนที่ 823-827 (เบอร์เบินที่เคลื่อนไหวสืบร่องรอยคดีสีแดง)", "ซีซั่น 18 ตอนที่ 936 (ความลับข้อตกลงลับของอามุโร่และโคนัน)", "ซีซั่น 20 ตอนที่ 1011 (ความลับอดีตของห้องแล็บตระกูลมิยาโนะ)",
-            "ซีซั่น 21 ตอนที่ 1110 (เหล้าเชอร์รี่ อามุโร่ ปะทะ ยอดสมองเหล้ารัม)"
-        ],
-        akai: [
-            "ซีซั่น 6 ตอนที่ 249 (ชายตาเหยี่ยวลึกลับที่มาจากองค์กรชุดดำ)", "ซีซั่น 7 ตอนที่ 309-310 (รอยยิ้มแฝงปืนที่น่ากลัวของอากาอิ ชูอิจิ)", "ซีซั่น 11 ตอนที่ 459-463 (สมรภูมิตำรวจเหล็ก ดำปะทะแดงเดือดคราวกระสุนฝังหัว)",
-            "ซีซั่น 12 ตอนที่ 538-539 (นักศึกษาหนุ่มกับการไขคดีด้วยวิศวกรรมของสึบารุ)", "ซีซั่น 17 ตอนที่ 832-836 (ชุดแดงแรงฤทธิ์ถอดหน้ากากความจริงของสีแดง)", "ซีซั่น 18 ตอนที่ 937 (ความทรงจำคลื่นหาดทรายระลึกอดีตของอากาอิ)",
-            "ซีซั่น 20 ตอนที่ 1014 (เล็งสไนเปอร์เป้าหมายคือสีแดงทมิฬกลางสี่แยก)"
-        ],
-        detective_boys: [
-            "ซีซั่น 1 ตอนที่ 4 (เหรียญทองรหัสลับบนแผนที่ขุมทรัพย์โจรสลัด)", "ซีซั่น 1 ตอนที่ 13 (คดีศพเดินได้ยามค่ำคืนในบ้านผีสิง)", "ซีซั่น 3 ตอนที่ 115 (คดีฆาตกรรมวางยาพิษแก๊งนักสืบในเต็นท์)",
-            "ซีซั่น 5 ตอนที่ 203 (ออกหาเห็ดกลางป่ากับแก๊งนักสืบเยาวชนตัวน้อย)", "ซีซั่น 10 ตอนที่ 499 (แก๊งนักสืบเยาวชนปะทะคดีลักลอบค้าแมลงปีกแข็ง)", "ซีซั่น 14 ตอนที่ 681 (ศึกสายเลือดชิงสัญลักษณ์สืบสวนระหว่างนักสืบ)",
-            "ซีซั่น 19 ตอนที่ 951 (แก๊งนักสืบเยาวชนกับการผจญภัยหาร้านโคมไฟสีแดง)"
-        ],
-        shinichi: [
-            "ซีซั่น 1 ตอนที่ 1 (คุโด้ ชินอิจิ ยอดนักสืบมัธยมปลายกับคดีรถไฟเหาะ)", "ซีซั่น 4 ตอนที่ 173-175 (ยาถอนพิษทดลองกับการฟื้นคืนชีพที่เดิมพันด้วยชีวิต)", "ซีซั่น 6 ตอนที่ 235 (ความทรงจำสมัยเด็ก คุโด้ ชินอิจิ ปะทะ จอมโจรคิด)",
-            "ซีซั่น 11 ตอนที่ 514 (โรงละครเวทีเวทมนตร์ คุโด้ ชินอิจิ กับคดีที่นิวยอร์ก)", "ซีซั่น 13 ตอนที่ 667-672 (ไขรหัสรักใต้หอนาฬิกา คัมภีร์ของโฮล์มส์ที่ลอนดอน)", "ซีซั่น 20 ตอนที่ 982-985 (ตกลงคบกันเป็นแฟนอย่างเป็นทางการ ทัศนศึกษาสีแดง)"
-        ],
-        makoto: [
-            "ซีซั่น 4 ตอนที่ 163-164 (หนุ่มคาราเต้เสื้อขาด เคียวโกกุ มาโคโตะ ปรากฏตัว)", "ซีซั่น 6 ตอนที่ 289 (หน้าร้อนล็อกเป้าที่อันตรายและแสนโรแมนติกของโซโนโกะ)", "ซีซั่น 10 ตอนที่ 504 (มาโคโตะปะทะคาราเต้สำนักดังไร้พ่าย)",
-            "ซีซั่น 16 ตอนที่ 797-798 (ศึกชิงรักหักสวาทความแค้นติดหมัดของมาโคโตะ)", "ซีซั่น 19 ตอนที่ 962 (หมัดมวยไร้เทียมทานที่แข็งแกร่งที่สุดในโลกหล้า)"
-        ],
-        heiji: [
-            "ซีซั่น 2 ตอนที่ 49-50 (นักสืบแห่งตะวันตกปรากฏตัว ท้าดวลเหล้าจีน)", "ซีซั่น 3 ตอนที่ 124 (คดีฆาตกรรมต่อเนื่องในบ้านตระกูลสึจิมูระ)", "ซีซั่น 5 ตอนที่ 238 (คดีสามวันกับฮัตโตริ เฮย์จิ ที่เกาะห่างไกล)",
-            "ซีซั่น 7 ตอนที่ 291 (คดีปริศนาหมีคุมะและป่าแห่งความรักของฮัตโตริ)", "ซีซั่น 12 ตอนที่ 524 (เครื่องรางของขวัญรักและคดีคาเฟ่แห่งมุมเมือง)", "ซีซั่น 19 ตอนที่ 927 (ร่วมศึกทัศนศึกษาสีแดง ช่วยปกปิดความลับโคนัน)"
-        ],
-        fbi: [
-            "ซีซั่น 6 ตอนที่ 249 (โจดี้ ครูสาวภาษาอังกฤษลึกลับกับตู้เกมมรณะ)", "ซีซั่น 7 ตอนที่ 304 (เจมส์ แบล็ก ถูกลักพาตัวสลับรถกลลวง)", "ซีซั่น 11 ตอนที่ 462 (อังเดร คาเมล ชายหน้าโหดผู้ขับรถระดับโปรในแผนปะทะ)",
-            "ซีซั่น 15 ตอนที่ 704 (คำขู่สังหารคุโด้ ยูกิโกะ และการคุ้มกันของ FBI)", "ซีซั่น 21 ตอนที่ 1061 (แผนการกวาดล้างสไนเปอร์ถล่มรังสายลับ FBI ถอยร่น)"
-        ]
-    };
+    let activeIndex = 0;
+    let isSpinning = false;
+    let isRenaming = false;
+    let soundEnabled = true;
+    let audioCtx = null;
 
-    // ==========================================
-    // --- [ CORE LOGIC & ENGINE SECTION ] ------
-    // ==========================================
-    
-    let history = JSON.parse(localStorage.getItem('conan_norepeat_v4')) || [];
+    const wheelTabs = document.getElementById("wheelTabs");
+    const sceneBadge = document.getElementById("sceneBadge");
+    const panelTitle = document.getElementById("panelTitle");
+    const renameBtn = document.getElementById("renameBtn");
+    const renameBox = document.getElementById("renameBox");
+    const renameInput = document.getElementById("renameInput");
+    const cancelRenameBtn = document.getElementById("cancelRenameBtn");
+    const canvas = document.getElementById("wheelCanvas");
+    const ctx = canvas.getContext("2d");
+    const spinBtn = document.getElementById("spinBtn");
+    const winnerBanner = document.getElementById("winnerBanner");
+    const addForm = document.getElementById("addForm");
+    const itemInput = document.getElementById("itemInput");
+    const itemsList = document.getElementById("itemsList");
+    const countLabel = document.getElementById("countLabel");
+    const resetBtn = document.getElementById("resetBtn");
+    const soundToggle = document.getElementById("soundToggle");
 
-    // Web Audio API Synth Engine (สร้างเอฟเฟกต์เสียงโดยไม่ใช้ไฟล์ภายนอก)
-    function playSound(type) {
-        if (!document.getElementById('soundToggle').checked) return;
-        try {
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            if (!AudioContext) return;
-            const ctx = new AudioContext();
-            
-            if (type === 'spin') {
-                // เสียง Sci-fi ตอนกำลังสุ่มหมุนปั่นข้อมูล
-                let osc = ctx.createOscillator();
-                let gain = ctx.createGain();
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(150, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(800, ctx.currentTime + 0.5);
-                gain.gain.setValueAtTime(0.1, ctx.currentTime);
-                gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.5);
-            } else if (type === 'success') {
-                // เสียง ตึ๊งๆ ปลดล็อกเจอตอนใหม่สำเร็จ
-                let osc1 = ctx.createOscillator();
-                let osc2 = ctx.createOscillator();
-                let gain = ctx.createGain();
-                osc1.type = 'sine';
-                osc2.type = 'sine';
-                osc1.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
-                osc1.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); // E5
-                osc2.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2); // G5
-                gain.gain.setValueAtTime(0.15, ctx.currentTime);
-                gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
-                osc1.connect(gain);
-                osc2.connect(gain);
-                gain.connect(ctx.destination);
-                osc1.start();
-                osc2.start(ctx.currentTime + 0.1);
-                osc1.stop(ctx.currentTime + 0.4);
-                osc2.stop(ctx.currentTime + 0.4);
-            }
-        } catch (e) { console.log("Audio contexts format error or blocked by policy"); }
+    const resultModal = document.getElementById("resultModal");
+    const modalWheelName = document.getElementById("modalWheelName");
+    const modalResultText = document.getElementById("modalResultText");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const spinAgainBtn = document.getElementById("spinAgainBtn");
+
+    function getCurrentWheel() {
+      return wheelsState[activeIndex];
     }
 
-    function isDuplicate(text) {
-        const cleanTarget = text.replace(/<[^>]*>?/gm, '').trim();
-        return history.some(item => {
-            const cleanHistoryItem = item.text.replace(/<[^>]*>?/gm, '').trim();
-            return cleanHistoryItem === cleanTarget;
+    function playTick() {
+      if (!soundEnabled) return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(780, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(240, audioCtx.currentTime + 0.035);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.04);
+    }
+
+    function openPopup(wheelTitle, winnerText) {
+      modalWheelName.textContent = `วงล้อที่ ${activeIndex + 1} • ${wheelTitle}`;
+      modalResultText.textContent = winnerText;
+      resultModal.classList.add("show");
+    }
+
+    function closePopup() {
+      resultModal.classList.remove("show");
+    }
+
+    function openRenameBox() {
+      if (isSpinning) return;
+      isRenaming = true;
+      renameBox.classList.add("open");
+      renameInput.value = getCurrentWheel().name;
+      renameInput.focus();
+      renameInput.select();
+    }
+
+    function closeRenameBox() {
+      isRenaming = false;
+      renameBox.classList.remove("open");
+    }
+
+    function renderTabs() {
+      wheelTabs.innerHTML = "";
+      wheelsState.forEach((w, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tab-btn ${idx === activeIndex ? "active" : ""}`;
+        btn.disabled = isSpinning;
+
+        const numSpan = document.createElement("span");
+        numSpan.className = "tab-num";
+        numSpan.textContent = `WHEEL 0${idx + 1}`;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "tab-label";
+        nameSpan.textContent = w.name;
+
+        btn.append(numSpan, nameSpan);
+        btn.addEventListener("click", () => {
+          if (isSpinning || idx === activeIndex) return;
+          activeIndex = idx;
+          closeRenameBox();
+          syncAllUI();
         });
+        wheelTabs.appendChild(btn);
+      });
     }
 
-    function toggleInventory() {
-        const inv = document.getElementById('inventoryContainer');
-        const arrow = document.getElementById('invArrow');
-        inv.classList.toggle('active');
-        arrow.innerText = inv.classList.contains('active') ? '▲' : '▼';
-    }
+    function drawWheel() {
+      const wheel = getCurrentWheel();
+      const { items, angle, palette } = wheel;
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const radius = Math.min(cx, cy) - 8;
 
-    function toggleUIPanel() { document.getElementById('uiPanel').classList.toggle('active'); }
-    function toggleBotUI(show) { document.getElementById('chatBtn').style.display = show ? 'flex' : 'none'; if(!show) document.getElementById('chatWindow').style.display = 'none'; }
-    function updateTheme(color) { document.documentElement.style.setProperty('--conan-gold', color); }
-    function updateRadius(val) { document.documentElement.style.setProperty('--btn-radius', val + 'px'); }
-    function closeModal() { document.getElementById('updateModal').style.display = 'none'; }
-    function toggleChat() { const win = document.getElementById('chatWindow'); win.style.display = win.style.display === 'flex' ? 'none' : 'flex'; }
-    
-    function switchTab(type) {
-        document.getElementById('tabMain').classList.toggle('active', type === 'main');
-        document.getElementById('tabPromo').classList.toggle('active', type === 'promo');
-        document.getElementById('gridMain').style.display = type === 'main' ? 'grid' : 'none';
-        document.getElementById('gridPromo').style.display = type === 'promo' ? 'grid' : 'none';
-    }
+      ctx.clearRect(0, 0, w, h);
 
-    function getSelectedFilter() {
-        const radios = document.getElementsByName('caseFilter');
-        for (let r of radios) { if (r.checked) return r.value; }
-        return 'all';
-    }
+      if (items.length === 0) {
+        ctx.fillStyle = "#141824";
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        return;
+      }
 
-    function checkRank() {
-        const count = history.filter(h => h.checked).length;
-        let rankName = "นักสืบฝึกหัดโคนัน";
-        if (count >= 3) rankName = "ผู้ช่วยสารวัตรเมงูเระ";
-        if (count >= 7) rankName = "นักสืบเอกแห่งตะวันตกเฮย์จิ";
-        if (count >= 12) rankName = "สุดยอดอัจฉริยะ คุโด้ ชินอิจิ";
-        if (count >= 20) rankName = "จอมเวทแห่งศตวรรษผู้รู้ความจริงกุมความลับองค์กร";
-        document.getElementById('rankDisplay').innerText = `${rankName} (ไขคดีสำเร็จแล้ว ${count} คดี)`;
-    }
+      const sliceAngle = (Math.PI * 2) / items.length;
 
-    function startSpin(fn) {
-        playSound('spin');
-        document.getElementById('doorSystem').classList.add('active');
-        setTimeout(() => { document.getElementById('epDisplay').classList.remove('show'); fn(); }, 500);
-        setTimeout(() => document.getElementById('doorSystem').classList.remove('active'), 1200);
-        setTimeout(() => { 
-            document.getElementById('epDisplay').classList.add('show'); 
-            document.getElementById('badge').classList.add('show'); 
-            playSound('success');
-        }, 1500);
-    }
+      items.forEach((label, i) => {
+        const start = angle + i * sliceAngle;
+        const end = start + sliceAngle;
 
-    function spinSeries() {
-        startSpin(() => {
-            const filter = getSelectedFilter();
-            let filteredPool = tvSeriesDatabase;
-            if (filter !== 'all') { filteredPool = tvSeriesDatabase.filter(item => item.type === filter); }
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, start, end);
+        ctx.closePath();
+        ctx.fillStyle = palette[i % palette.length];
+        ctx.fill();
 
-            if (filteredPool.length === 0) {
-                alert("ไม่พบตอนในตัวเลือกฟิลเตอร์นี้เลย Ayu! ลองเลือกฟิลเตอร์อื่นดูนะ");
-                updateUI("ลองเปลี่ยนฟิลเตอร์กรองคดีดูนะ!", "ผิดพลาด");
-                return;
-            }
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "rgba(212, 175, 55, 0.55)";
+        ctx.stroke();
 
-            let res = "", badge = "", retryCount = 0;
-            while (retryCount < 1000) {
-                const targetCase = filteredPool[Math.floor(Math.random() * filteredPool.length)];
-                res = targetCase.name;
-                badge = targetCase.type === 'kill' ? "🩸 คดีฆาตกรรม" : targetCase.type === 'steal' ? "📦 ปริศนา/โจรกรรม" : "💖 รักโรแมนติก";
-                
-                if (!isDuplicate(res)) break;
-                retryCount++;
-            }
-            if (retryCount >= 1000) { alert("ดูซีรีส์หมวดนี้จนหมดคลังแล้วเหรอ Ayu! ลองกดล้างประวัติเพื่อเริ่มใหม่นะ"); return; }
-            updateUI(res, badge); addH(res);
-        });
-    }
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + sliceAngle / 2);
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#fff3c4";
+        ctx.font = `600 ${items.length > 10 ? 22 : 26}px "Noto Sans Thai", sans-serif`;
 
-    function spinMovie() {
-        const filter = getSelectedFilter();
-        if (filter === 'romance' || filter === 'steal') {
-            alert("โหมดเดอะมูฟวี่รวมทุกรสชาติไว้ด้วยกัน แนะนำให้ปรับฟิลเตอร์เป็น 'ทั้งหมด' ก่อนกดสุ่มนะจ้า!");
+        const maxTextWidth = radius - 120;
+        let displayText = label;
+        while (ctx.measureText(displayText).width > maxTextWidth && displayText.length > 1) {
+          displayText = displayText.slice(0, -2) + "…";
         }
-        startSpin(() => {
-            let res, retry = 0;
-            do {
-                const i = Math.floor(Math.random() * movieNames.length);
-                res = `เดอะมูฟวี่ ภาคที่ ${i+1}: ${movieNames[i]}`;
-                retry++;
-            } while (isDuplicate(res) && retry < 200);
-            updateUI(`Movie 🎥 <span>${res}</span>`, "เดอะมูฟวี่พิเศษเดือด");
-            addH(res);
+        ctx.fillText(displayText, radius - 28, 0);
+        ctx.restore();
+      });
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "rgba(255, 240, 179, 0.45)";
+      ctx.stroke();
+    }
+
+    function renderList() {
+      const wheel = getCurrentWheel();
+      const { items, palette } = wheel;
+      itemsList.innerHTML = "";
+
+      items.forEach((label, index) => {
+        const li = document.createElement("li");
+        li.className = "item-chip";
+
+        const left = document.createElement("div");
+        left.className = "item-left";
+
+        const dot = document.createElement("span");
+        dot.className = "item-dot";
+        dot.style.background = palette[index % palette.length];
+        dot.style.border = "1px solid rgba(212, 175, 55, 0.65)";
+
+        const text = document.createElement("span");
+        text.textContent = label;
+
+        left.append(dot, text);
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "del-btn";
+        delBtn.type = "button";
+        delBtn.title = "ลบรายการ";
+        delBtn.textContent = "✕";
+        delBtn.disabled = isSpinning || items.length <= 2;
+        delBtn.addEventListener("click", () => {
+          if (items.length <= 2 || isSpinning) return;
+          items.splice(index, 1);
+          drawWheel();
+          renderList();
         });
+
+        li.append(left, delBtn);
+        itemsList.appendChild(li);
+      });
+
+      countLabel.textContent = `${items.length} รายการ`;
+      spinBtn.disabled = isSpinning || items.length < 2;
+      renameBtn.disabled = isSpinning;
     }
 
-    function spinEverything() {
-        const r = Math.random();
-        if (r < 0.65) spinSeries();
-        else if (r < 0.90) spinMovie();
-        else spinLupin();
+    function syncAllUI() {
+      const wheel = getCurrentWheel();
+      sceneBadge.textContent = `วงล้อที่ ${activeIndex + 1} / 8 • ${wheel.name}`;
+      panelTitle.textContent = `รายการของวงล้อที่ ${activeIndex + 1} (${wheel.name})`;
+      winnerBanner.textContent = wheel.lastResult;
+      renderTabs();
+      drawWheel();
+      renderList();
     }
 
-    function spinLupin() {
-        startSpin(() => {
-            const lupinList = ["Lupin III vs Conan (TV Special 2009) มหาสงครามอนิเมะข้ามศตวรรษ", "Lupin III vs Conan (The Movie 2013) ปะทะสุดยอดจอมโจรลูแปงที่สอง"];
-            let res, retry = 0;
-            do {
-                res = lupinList[Math.floor(Math.random() * lupinList.length)];
-                retry++;
-            } while (isDuplicate(res) && retry < 20);
-            
-            if (retry >= 20 && isDuplicate(res)) {
-                alert("ดูการปะทะลูแปงจนครบหลักฐานเรียบร้อยแล้วจ้า Ayu!");
-                return;
-            }
-            updateUI(res, "💥 ตอนพิเศษครอสโอเวอร์"); 
-            addH(res);
-        });
+    function getWinnerIndex(finalAngle, count) {
+      const sliceAngle = (Math.PI * 2) / count;
+      const pointerAngle = (-Math.PI / 2 - finalAngle) % (Math.PI * 2);
+      const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+      return Math.floor(normalized / sliceAngle) % count;
     }
 
-    function spinChar() {
-        startSpin(() => {
-            const c = document.getElementById('charSelect').value;
-            const pool = charData[c];
-            let rawRes, retry = 0;
-            
-            do {
-                rawRes = pool[Math.floor(Math.random() * pool.length)];
-                retry++;
-            } while (isDuplicate(rawRes) && retry < 200);
+    function spin() {
+      const wheel = getCurrentWheel();
+      if (isSpinning || wheel.items.length < 2) return;
 
-            if (retry >= 200) {
-                alert("คุณสุ่มจนครบโควตาประวัติคดีที่ตัวละครนี้มีส่วนร่วมแล้วนะ Ayu! รื้อถอนระบบประวัติเพื่อสุ่มซ้ำได้เลย");
-                return;
-            }
+      closePopup();
+      closeRenameBox();
+      isSpinning = true;
+      renderTabs();
+      renderList();
+      winnerBanner.textContent = `กำลังหมุน "${wheel.name}"...`;
 
-            const charNames = { 
-                black_org: "องค์กรชุดดำทมิฬ", kid: "จอมโจรคิดร้อยหน้า", ai: "ไฮบาระ ไอ", 
-                amuro: "อามุโร่ ทริปเปิ้ลเฟซ", akai: "อากาอิ กระสุนเงิน", detective_boys: "แก๊งนักสืบเยาวชน", 
-                shinichi: "คุโด้ ชินอิจิ", makoto: "เคียวโกกุ มาโคโตะ", heiji: "ฮัตโตริ เฮย์จิ", fbi: "เจ้าหน้าที่หน่วย FBI" 
-            };
-            
-            let displayRes = rawRes;
-            if(rawRes.includes('(')) {
-                const parts = rawRes.split(' (');
-                displayRes = `${parts[0]} <span style="font-size:1rem; display:inline; color:var(--conan-gold);">(${parts[1]}</span>`;
-            }
-            
-            updateUI(displayRes, `🎯 ตัวละครหลัก: ${charNames[c]}`); 
-            addH(rawRes);
-        });
-    }
+      const startAngle = wheel.angle;
+      const extraSpins = (6 + Math.floor(Math.random() * 4)) * Math.PI * 2;
+      const randomOffset = Math.random() * Math.PI * 2;
+      const targetAngle = startAngle + extraSpins + randomOffset;
+      const duration = 4400;
+      const startTime = performance.now();
 
-    function updateUI(m, b) { document.getElementById('epDisplay').innerHTML = m; document.getElementById('badge').innerHTML = b; }
-    
-    function addH(t) { 
-        const cleanText = t.replace(/<[^>]*>?/gm, '').trim();
-        history.unshift({ id: Date.now(), text: cleanText, checked: false }); 
-        save(); 
-    }
+      const sliceAngle = (Math.PI * 2) / wheel.items.length;
+      let lastTickIndex = Math.floor(startAngle / sliceAngle);
 
-    function toggleC(id) { 
-        const i = history.find(h => h.id === id); 
-        if(i) i.checked = !i.checked; 
-        save(); 
-    }
-    
-    function delI(id, e) { 
-        e.stopPropagation(); 
-        history = history.filter(h => h.id !== id); 
-        save(); 
-    }
-    
-    function clearAllHistory() { 
-        if(confirm("ต้องการล้างประวัติการสุ่มทั้งหมดเพื่อเริ่มนับหนึ่งใหม่ใช่หรือไม่?")) { 
-            history = []; 
-            save(); 
-        } 
-    }
-    
-    function save() {
-        localStorage.setItem('conan_norepeat_v4', JSON.stringify(history));
-        const l = document.getElementById('historyList');
-        if(!history.length) { 
-            l.innerHTML = '<div style="text-align:center; padding:15px; color:#444; font-size:0.8rem;">ยังไม่มีประวัติคดีที่ถูกบันทึกไว้ในขณะนี้</div>'; 
-            checkRank();
-            return; 
+      function easeOutQuart(t) {
+        return 1 - Math.pow(1 - t, 4);
+      }
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeOutQuart(progress);
+
+        wheel.angle = startAngle + (targetAngle - startAngle) * eased;
+        drawWheel();
+
+        const currentTickIndex = Math.floor(wheel.angle / sliceAngle);
+        if (currentTickIndex !== lastTickIndex) {
+          lastTickIndex = currentTickIndex;
+          playTick();
         }
-        l.innerHTML = history.map(h => `
-            <div class="history-item ${h.checked ? 'checked' : ''}" onclick="toggleC(${h.id})">
-                <span>🔍 ${h.text}</span>
-                <div style="display:flex; align-items:center;">
-                    <span style="cursor:pointer; font-size:1rem;">${h.checked ? '✅ ทำเครื่องหมายดูแล้ว' : '⭕ ติ๊กเมื่อดูจบ'}</span>
-                    <span class="btn-del" onclick="delI(${h.id}, event)">🗑️</span>
-                </div>
-            </div>
-        `).join('');
-        checkRank();
-    }
 
-    function renderInventory() {
-        const inv = document.getElementById('inventoryList');
-        let html = "";
-        
-        html += `<div class="inv-category"><strong>🎬 รายชื่อยอดนักสืบโคนันเดอะมูฟวี่ภาพยนตร์ยาว (1-28)</strong>`;
-        movieNames.forEach((m, i) => html += `<div class="inv-item"><span>มูฟวี่ ภาคที่ ${i+1}: ${m}</span><b style="color:var(--conan-gold)">Movie</b></div>`);
-        html += `</div>`;
-        
-        html += `<div class="inv-category"><strong>✨ รายชื่อตอนพิเศษสุดเอ็กซ์คลูซีฟ</strong>`;
-        html += `<div class="inv-item"><span>Lupin III vs Conan Special (2009)</span><b>Special TV</b></div>`;
-        html += `<div class="inv-item"><span>Lupin III vs Conan The Movie (2013)</span><b>Special Movie</b></div>`;
-        html += `</div>`;
-
-        html += `<div class="inv-category"><strong>📺 รายชื่อตอนระบบทีวีซีรีส์แบ่งตามประเภทคดีคัดสรร</strong>`;
-        tvSeriesDatabase.forEach(item => {
-            const tag = item.type === 'kill' ? 'ฆาตกรรม' : item.type === 'steal' ? 'ปริศนา' : 'โรแมนติก';
-            html += `<div class="inv-item"><span>${item.name}</span><i style="font-size:0.7rem; color:#888;">[${tag}]</i></div>`;
-        });
-        html += `</div>`;
-        
-        const charNames = { 
-            black_org: "💀 คดีปะทะเดือดองค์กรชุดดำ", kid: "🎩 คดีรับมือจอมโจรคิด", ai: "🧪 ประวัติเรื่องราวไฮบาระ ไอ", 
-            amuro: "☕ ร่องรอยสายลับ อามุโร่ โทโอรุ", akai: "🔫 วิถีกระสุนเงิน อากาอิ ชูอิจิ", 
-            detective_boys: "🔍 การผจญภัยแก๊งนักสืบเยาวชน", shinichi: "⚽ คุโด้ ชินอิจิ ร่างมัธยมปลาย", 
-            makoto: "🥋 การต่อสู้ของหนุ่มคาราเต้ มาโคโตะ", heiji: " Moto คดีจากนักสืบตะวันตก ฮัตโตริ เฮย์จิ", fbi: "🚓 คดีประสานงานตำรวจลับ FBI" 
-        };
-        
-        for (let key in charData) {
-            html += `<div class="inv-category"><strong>${charNames[key]}</strong>`;
-            charData[key].forEach(ep => html += `<div class="inv-item"><span>${ep}</span><small style="color:#aaa;">Character Link</small></div>`);
-            html += `</div>`;
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          wheel.angle = targetAngle % (Math.PI * 2);
+          drawWheel();
+          const winIdx = getWinnerIndex(wheel.angle, wheel.items.length);
+          const winner = wheel.items[winIdx];
+          wheel.lastResult = `🎉 ได้รับ: ${winner}`;
+          winnerBanner.textContent = wheel.lastResult;
+          isSpinning = false;
+          renderTabs();
+          renderList();
+          openPopup(wheel.name, winner);
         }
-        inv.innerHTML = html;
+      }
+
+      requestAnimationFrame(frame);
     }
 
-    function filterInventory() {
-        const query = document.getElementById('invSearch').value.toLowerCase().trim();
-        const items = document.querySelectorAll('#inventoryList .inv-item');
-        const categories = document.querySelectorAll('#inventoryList .inv-category');
-        
-        items.forEach(item => {
-            const text = item.innerText.toLowerCase();
-            if (text.includes(query)) {
-                item.style.display = 'flex';
-            } else {
-                item.style.display = 'none';
-            }
-        });
+    renameBtn.addEventListener("click", () => {
+      if (isRenaming) {
+        closeRenameBox();
+      } else {
+        openRenameBox();
+      }
+    });
 
-        categories.forEach(cat => {
-            const totalItems = cat.querySelectorAll('.inv-item');
-            let visibleCount = 0;
-            totalItems.forEach(i => { if (i.style.display === 'flex') visibleCount++; });
-            
-            // ถ้าไม่มีไอเทมเหลือรอดเลย ให้ปิดหัวข้อหมวดหมู่ไปด้วยเลย
-            const strongTitle = cat.querySelector('strong');
-            if (visibleCount === 0 && query !== '') {
-                cat.style.border = 'none';
-                if(strongTitle) strongTitle.style.display = 'none';
-            } else {
-                cat.style.borderLeft = '3px solid var(--conan-gold)';
-                if(strongTitle) strongTitle.style.display = 'block';
-            }
-        });
-    }
+    sceneBadge.addEventListener("dblclick", openRenameBox);
+    cancelRenameBtn.addEventListener("click", closeRenameBox);
 
-    // ==========================================
-    // --- [ CHATBOT RESPONSE ENGINE SECTION ] --
-    // ==========================================
-    
-    function botReply(cmd) {
-        const body = document.getElementById('chatBody');
-        body.innerHTML += `<div class="msg user">${cmd}</div>`;
-        let reply = "";
-        
-        const responses = {
-            'สุ่มยังไง': "ปรับแต่งตัวเลือกฟิลเตอร์ด้านบน (ทั้งหมด/ฆาตกรรม/ปริศนา/รักหวานแหวว) จากนั้นกดเลือกหมวดหมู่ปุ่มสุ่มที่ต้องการ ระบบจะทำการสแกนเช็คข้อมูลจากประวัติประมวลผล หากคดีไหนเคยสุ่มเจอหรือทำเครื่องหมายว่าดูแล้ว ระบบจะทำการ Re-Roll ข้ามไปหาตอนถัดไปทันทีอย่างอัจฉริยะเลยนะ Ayu!",
-            'ล้างประวัติ': "หากคุณต้องการล้างความทรงจำลบล้างประวัติศาสตร์คดีทั้งหมด ให้ทำการเลื่อนลงมาที่แถบประวัติคดีแล้วกดคำว่า [ล้างประวัติทั้งหมด] ตัวระบบจะทำการเคลียร์ LocalStorage ให้ใสสะอาดเริ่มต้นยศระดับฝึกหัดใหม่ทันทีค่ะ!",
-            'ตอนแนะนำ': "แอดมินบอทขอแนะนำเลยจ้า! 'คดีฆาตกรรมเปียโนโซนาต้าแสงจันทร์' (ซาบซึ้งใจที่สุดจนเป็นปมของโคนัน) หรือถ้าชอบสายเนื้อเรื่องหลักขยี้ปมความรักต้องดู 'ทัศนศึกษาสีแดง ซีซั่น 19' หวานฉ่ำจนหน้าแดงแก้มแตกแน่นอน!",
-            'มูฟวี่ล่าสุด': "ภาพยนตร์เดอะมูฟวี่ภาคล่าสุดคือ ภาคที่ 28 'ปริศนาภาพติดตามรณะ' ความเดือดทะลุปรอทการโคจรมาเจอกันของตัวตึงเพียบ และภาคก่อนหน้าอย่าง 27 ปราการห้าแฉกก็แอ็กชันมันส์หยดติ๋ง!",
-            'ใครคือบอส': "นี่คือข้อมูลลับสุดยอดระดับความมั่นคงแห่งชาติ! บอสใหญ่ผู้บงการอยู่เบื้องหลังองค์กรชุดดำมีนามว่า 'คาราสุมะ เร็นยะ' มหาเศรษฐีผู้มั่งคั่งลึกลับที่เคยมีข่าวลือว่าเสียชีวิตไปเมื่อหลายสิบปีก่อน แต่อาจารย์โกโชเฉลยเปิดเผยชื่อในเนื้อเรื่องแล้วจ้า!",
-            'ชินอิจิรัน': "คู่นี้บอกเลยว่าในที่สุดก็ฟินสมหวังกันแล้วนะ Ayu! พวกเขาตกลงยอมรับสารภาพรักและคบหาดูใจกันเป็นแฟนอย่างเป็นทางการในช่วงตอนพิเศษ 'ทัศนศึกษาสีแดง' ที่วัดคิโยมิซึ เกียวโต จูบแก้มโชว์ไปหนึ่งแมตช์ฟินๆ!",
-            'รันรู้ความจริงยัง': "โมริ รัน เคยเกิดความสงสัยแคลงใจในตัวโคนันหลายครั้งมากๆ (เซนส์ผู้หญิงแรงสุดๆ) แต่สุดท้ายก็โดนความอัจฉริยะและความช่วยเหลือจากเพื่อนๆ แถสดช่วยปิดบังจนรันเชื่อสนิทใจทุกรอบ แต่ลึกๆ แล้วสัญชาตญาณของรันก็น่ากลัวที่สุดในเรื่องแล้วล่ะ!",
-            'เซระคือใคร': "เซระ มาสึมิ คือนักสืบสาวมัธยมปลายสายลุย ทักษะศิลปะการต่อสู้จีทคุนโด้ยอดเยี่ยม เธอคือน้องสาวคนเล็กของ อากาอิ ชูอิจิ และแอบกุมความลับเรื่องยา APTX และพยายามสืบเรื่องของโคนันอยู่ห่างๆ อย่างมีเลศนัย!",
-            'เบลม็อทใจดีไหม': "เบลม็อทหรือ คริส วินยาร์ด เป็นคนที่มีความย้อนแย้งในตัวเองสูงมากค่ะ แม้เธอจะเป็นสมาชิกระดับสูงขององค์กรชุดดำผู้อำมหิต แต่เธอกลับคอยปกป้องโคนัน (Cool Guy) และรัน (Angel) อยู่เสมอ เนื่องจากทั้งสองคนเคยช่วยชีวิตเธอไว้ในอดีตที่นิวยอร์ก!",
-            'อากาอิขิตไหม': "ยังไม่ตายร้อยเปอร์เซ็นต์จ้า! แผนซ้อนแผนแกล้งขิตโดนยิงทะลุหัวที่สันเขาไรฮะเป็นความร่วมมือกันระหว่างโคนัน คิร และอากาอิ เพื่อตบตา 'ยิน' ปัจจุบันอากาอิปลอมตัวเปลี่ยนโฉมใบหน้าเป็นหนุ่มแว่น 'โอกิยะ สึบารุ' พักอาศัยเนียนๆ อยู่บ้านชินอิจิ!",
-            'ไฮบาระชอบโคนัน?': "มีใจให้อย่างแน่นอนค่ะ! สัญญาณความรู้สึกสายตาแอบมองแฝงความรักความผูกพันมันชัดเจนมาก แต่ออกแนวรักข้างเดียวและพร้อมซัพพอร์ตช่วยเหลือโคนันอยู่เบื้องหลังในฐานะคู่หูร่วมชะตากรรมเพื่อหลีกทางให้รัน เศร้าแต่ซึ้งใจมากนะ Ayu",
-            'ความหมายของคำว่าชินอิจิ': "ชื่อ คุโด้ ชินอิจิ ถอดรหัสอักษรคันจิได้สุดลึกซึ้ง คำว่า Shin (真) แปลว่า ความเป็นจริงแท้จริง, คำว่า Ichi (一) แปลว่า หนึ่งเดียว เมื่อนำมารวมกันจะถอดความหมายได้ตรงกับคำคมประจำตัวคือ 'ความจริงมีเพียงหนึ่งเดียวเท่านั้น'!",
-            'ดร.อากาสะคือบอส?': "อาจารย์โกโช อาโอยามะ ผู้แต่งได้ออกมาประกาศยืนยันการันตีด้วยตัวเองผ่านบทสัมภาษณ์แล้วว่า 'ดร.อากาสะ ไม่ใช่หัวหน้าใหญ่ขององค์กรชุดดำแน่นอน' สบายใจหายห่วงได้เลย ด็อกเตอร์คือคุณลุงใจดีผู้น่ารักเสมอมา!",
-            'ทำไมโคนันไม่โต': "ถ้าอิงตามเส้นเวลา (Timeline) ในมังงะจักรวาลหลัก อาจารย์โกโชเคยบอกว่าเวลาเพิ่งผ่านพ้นไปไม่กี่เดือนเองนะ (แม้ว่าโลกความเป็นจริงคนดูจะเติบโตจนแก่กันไปหมดแล้ว แถมมีโทรศัพท์ใช้ตั้งแต่ยุคตู้หยอดเหรียญจนถึงสมาร์ทโฟน 5G ก็ตาม 555)",
-            'เบอร์เบินคือใคร': "โค้ดเนมเบอร์เบิน แท้จริงแล้วคือ 'อามุโร่ โทโอรุ' หรือชื่อจริงคือ 'ฟุรุยะ เรย์' เจ้าหน้าที่ตำรวจลับสันติบาลญี่ปุ่น (Zero) ที่แฝงตัวเข้าไปทำงานสืบราชการลับในองค์กรชุดดำ เป็นชายหนุ่มสุดเทพผู้ทำงาน 3 หน้าที่ในคนเดียว!",
-            'ฮัตโตริสารภาพรักยัง': "พยายามหาสถานที่วิวสวยๆ สารภาพรักกับ คาซึฮะ มาแล้วนับสิบครั้งแต่ล่มปากอ่าวโดนขัดจังหวะตลอด! ล่าสุดในภาพยนตร์มูฟวี่เกือบจะพูดสำเร็จร้อยเปอร์เซ็นต์แล้วแต่ก็มีเหตุให้คลาดเคลื่อนไปนิดเดียว แฟนคลับลุ้นตัวโก่งหัวใจจะวายกันหมดแล้ว!",
-            'รัมคือใคร': "โค้ดเนม RUM (รัม) มือขวาอันดับสองขององค์กรชุดดำ มีดวงตาปลอมหนึ่งข้าง ปัจจุบันเฉลยตัวจริงแล้วคือ 'วากิตะ คาเนะโนริ' พ่อครัวร้านซูชิข้างสำนักงานนักสืบโมรินั่นเอง แฝงตัวได้ใกล้ชิดน่ากลัวสุดๆ!",
-            'ยาแก้พิษชั่วคราว': "ตัวยา APTX4869 รุ่นล้างพิษชั่วคราวที่ไฮบาระวิจัยขึ้นมา มีข้อจำกัดร้ายแรงคือ หากกินบ่อยเกินไปร่างกายจะสร้างภูมิคุ้มกันขึ้นมาต่อต้าน ทำให้ระยะเวลาการคืนร่างเดิมสั้นลงเรื่อยๆ และเสี่ยงอันตรายต่อระบบหัวใจล้มเหลว!",
-            'ฟุรุยะเรย์อายุ': "อามุโร่ โทโอรุ หรือฟุรุยะ เรย์ ปัจจุบันอายุ 29 ปีบริบูรณ์ค่ะ เป็นหนุ่มโสดไฟแรงสูง ผู้รักประเทศชาติยิ่งชีพ ยอดฝีมือทั้งด้านมวยสากล ขับรถซิ่งผาดโผน และการทำอาหารแซนด์วิชสุดอร่อย!",
-            'โคนันจบเมื่อไหร่': "ปัจจุบันยังไม่มีประกาศกำหนดวันอวสานจบเรื่องอย่างเป็นทางการค่ะ เนื่องจากกระแสความนิยมและรายได้ยังคงถล่มทลายทั่วโลก แต่อาจารย์โกโชกระซิบแถลงบอกว่า ตนเองได้วาดเขียนโครงเรื่องและสตอรี่บอร์ดตอนจบแบบสมบูรณ์เก็บไว้ในเซฟล็อกเรียบร้อยแล้วเพื่อความปลอดภัย!"
-        };
-        
-        reply = responses[cmd] || "อืม... รหัสคดีข้อนี้วิเคราะห์ยากจังเลยค่ะ ลองถามข้อมูลหัวข้ออื่นดูไหมคะ หรือลองคลิกสลับไปดูแท็บเนื้อเรื่องหลักเพื่อรับเบาะแสเพิ่มเติมได้เลยจ้า!";
-        setTimeout(() => { 
-            body.innerHTML += `<div class="msg bot">${reply}</div>`; 
-            body.scrollTop = body.scrollHeight; 
-        }, 400);
-    }
+    renameBox.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (isSpinning) return;
+      const nextName = renameInput.value.trim();
+      if (!nextName) return;
+      getCurrentWheel().name = nextName;
+      closeRenameBox();
+      syncAllUI();
+    });
 
-    // Initialize Web App เมื่อเปิดหน้าจอครั้งแรก
-    save();
-    renderInventory();
-</script>
+    addForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (isSpinning) return;
+      const val = itemInput.value.trim();
+      if (!val) return;
+      getCurrentWheel().items.push(val);
+      itemInput.value = "";
+      drawWheel();
+      renderList();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (isSpinning) return;
+      const wheel = getCurrentWheel();
+      wheel.name = wheel.defaultName;
+      wheel.items = [...wheel.defaults];
+      wheel.lastResult = 'กดปุ่ม "หมุนเลย" เพื่อลุ้นผลลัพธ์ ✨';
+      closeRenameBox();
+      syncAllUI();
+    });
+
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.textContent = soundEnabled ? "🔊 เสียง: เปิด" : "🔇 เสียง: ปิด";
+    });
+
+    closeModalBtn.addEventListener("click", closePopup);
+    spinAgainBtn.addEventListener("click", () => {
+      closePopup();
+      spin();
+    });
+
+    resultModal.addEventListener("click", (e) => {
+      if (e.target === resultModal) {
+        closePopup();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closePopup();
+        closeRenameBox();
+      }
+    });
+
+    spinBtn.addEventListener("click", spin);
+
+    syncAllUI();
+  </script>
 </body>
 </html>
